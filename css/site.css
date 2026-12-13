@@ -417,3 +417,10 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
 }
 
 .place-view canvas.pour { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* keep the table in the backdrop clear of the cards */
+.has-backdrop.place-view { grid-template-columns: minmax(16rem, 23rem) 1fr minmax(16rem, 23rem); }
+@media (max-width: 1180px) and (min-width: 961px) {
+  .has-backdrop .cards { align-self: start; padding-top: 1rem; }
+  .has-backdrop.place-view { grid-template-columns: minmax(14rem, 18rem) 1fr minmax(14rem, 18rem); }
+}

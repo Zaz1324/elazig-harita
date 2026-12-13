@@ -129,26 +129,32 @@ export async function mountBowl(canvas, src, page, anchor, { fill = 0.62 } = {})
     shadow.scale.setScalar(bowlWidth * k * 1.25);
   };
 
+  // loop: pour, hold the full bowl a moment, pour again; the bowl turns slowly all the time
+  const HOLD = 4;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let last = 0;
   const render = () => renderer.render(scene, camera);
+  let t = 0, last = 0;
+  const frame = now => {
+    if (!page.classList.contains('open')) { renderer.setAnimationLoop(null); return; }
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    t += dt;
+    if (t > clip.duration + HOLD) t = 0;
+    mixer.setTime(Math.max(0, Math.min(clip.duration - 0.001, t)));
+    root.rotation.y += dt * 0.35;
+    render();
+  };
   const pour = () => {
     fit();
-    action.reset().play();
-    if (still) { mixer.setTime(clip.duration); render(); return; }
-    mixer.setTime(0);
+    if (still) { mixer.setTime(clip.duration - 0.001); render(); return; }
+    t = -0.8; // start once the page has faded in
     last = performance.now();
-    renderer.setAnimationLoop(now => {
-      mixer.update(Math.min(0.05, (now - last) / 1000));
-      last = now;
-      render();
-      if (mixer.time >= clip.duration || !page.classList.contains('open')) renderer.setAnimationLoop(null);
-    });
+    renderer.setAnimationLoop(frame);
   };
 
   new ResizeObserver(() => { fit(); render(); }).observe(canvas);
   // pour again each time the page opens
   new MutationObserver(() => { if (page.classList.contains('open')) pour(); }).observe(page, { attributes: true, attributeFilter: ['class'] });
   if (page.classList.contains('open')) pour();
-  else { fit(); mixer.setTime(clip.duration); render(); }
+  else { fit(); mixer.setTime(clip.duration - 0.001); render(); }
 }
