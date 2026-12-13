@@ -127,7 +127,7 @@ export const PLACES = [
   ],
   "backdrop": { "src": "assets/backdrops/badem-sekerci.jpg", "width": 2048, "height": 1152, "table": { "x": 0.43, "y": 0.66, "w": 0.19 }, "note": "Temsili görsel: 18. yüzyıl üslubunda seçkin bir şekerci dükkânı. Yapay zekâ ile üretilmiştir (Higgsfield), belgesel fotoğraf değildir." },
   "pour": {
-   "src": "assets/models/badem_sekeri.glb",
+   "src": "assets/models/cini-badem.glb",
    "alt": "Badem şekerinin üç boyutlu modeli",
    "caption": "Badem şekeri, üç boyutlu model",
   "tilt": [0.35, 0, 1.5708]

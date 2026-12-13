@@ -156,7 +156,7 @@ function buildPlace(place) {
       const k = Math.max(innerWidth / bd.width, innerHeight / bd.height);
       return { x: innerWidth * t.x, y: innerHeight * t.y, w: t.w * bd.width * k };
     };
-    import('./model.js').then(m => m.mountPour(pourCanvas, place.pour.src, page, anchor)).catch(console.error);
+    import('./model.js').then(m => m.mountBowl(pourCanvas, place.pour.src, page, anchor)).catch(console.error);
     return page;
   }
 

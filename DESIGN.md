@@ -23,5 +23,5 @@ One authored moment: the descent through cloud (about 2.6 s, exponential ease-ou
 - assets/terrain/sat*.jpg: Sentinel-2 cloudless 2016, EOX IT Services GmbH, CC BY 4.0 (contains modified Copernicus Sentinel data 2016).
 - assets/terrain/height.bin: AWS Terrain Tiles (Mapzen; SRTM and other public DEMs).
 - assets/photos/*: Wikimedia Commons, see assets/photos/credits.json.
-- assets/models/badem_sekeri.glb: user supplied.
+- assets/models/cini-badem.glb: user supplied (~/Badem/Cini-web.zip), çini bowl with baked pour animation.
 - assets/backdrops/badem-sekerci.jpg: generated with Higgsfield Soul Location (2026-12-13), labelled on the page as a representative AI image.
