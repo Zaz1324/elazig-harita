@@ -1,10 +1,10 @@
 {
   "name": "elazig-harita",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Elazığ: kuşbakışı 3B harita ve kültür sayfaları (statik site)",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build.mjs --dist",
+    "dev": "node scripts/build.mjs && python3 -m http.server 8765"
   },
   "keywords": [],
   "author": "",
@@ -14,5 +14,10 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.12"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
   }
 }

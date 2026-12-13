@@ -22,8 +22,18 @@ Sonra http://127.0.0.1:8765/ adresini açın. Yayın için `index.html`, `css/`,
 
 ## Geliştirme
 
-    npm install
-    ./build.sh
+    npm ci
+    ./build.sh          # src/ -> js/, sonra python3 -m http.server 8765
+
+## Yayın (AWS Amplify veya başka statik barındırma)
+
+    npm ci
+    npm run build       # yayınlanacak site dist/ klasörüne yazılır
+
+- Kök dizin: depo kökü (`package.json` burada)
+- Build komutu: `npm run build`
+- Çıktı dizini: `dist`
+- Amplify ayarları `amplify.yml` dosyasında hazır.
 
 | Yol | Ne var |
 |---|---|
