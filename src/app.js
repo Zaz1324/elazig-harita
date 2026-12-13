@@ -46,13 +46,6 @@ function nextLinks() {
 
 function buildHistory(place) {
   const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-  // desktop: one framed plate beside the text, swapped as chapters scroll by
-  const plate = el('div', { class: 'plate', 'aria-hidden': 'true' });
-  const plates = {};
-  for (const s of HISTORY.sections) for (const c of s.chapters) {
-    if (c.photo && credits[c.photo] && !plates[c.photo]) plate.append(plates[c.photo] = photo(c.photo));
-  }
-
   const links = HISTORY.sections.map((s, i) => el('a', { href: `#tarih-${s.id}`, 'data-s': s.id }, el('span', { class: 'num' }, roman[i]), s.title));
   const index = el('nav', { class: 'hist-index', 'aria-label': 'Bölümler' }, links);
   index.addEventListener('click', e => {
@@ -62,49 +55,38 @@ function buildHistory(place) {
     page.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   });
 
-  const chapters = [];
-  let lastPhoto = '';
+  // each chapter: text on the left, its own photo whole on the right
   const sections = HISTORY.sections.map((s, i) => el('section', { class: 'hist-section', id: `tarih-${s.id}`, 'data-s': s.id },
     el('header', { class: 'hist-section-head' }, el('span', { class: 'num' }, roman[i]), el('h3', {}, s.title)),
     s.chapters.map(c => {
-      // a chapter without its own photo keeps the previous plate
-      if (c.photo && credits[c.photo]) lastPhoto = c.photo;
-      const node = el('article', { class: 'chapter', 'data-photo': lastPhoto },
-        el('span', { class: 'era' }, c.era),
-        el('h4', {}, c.title),
-        c.photo && credits[c.photo] ? photo(c.photo, 'inline-fig') : null,
-        el('div', { class: 'prose' }, c.paragraphs.map(p => el('p', {}, p))));
-      chapters.push(node);
-      return node;
+      const pic = c.photo && credits[c.photo] ? photo(c.photo, 'hist-fig') : null;
+      return el('article', { class: `chapter${pic ? '' : ' solo'}` },
+        el('div', { class: 'chapter-text' },
+          el('span', { class: 'era' }, c.era),
+          el('h4', {}, c.title),
+          el('div', { class: 'prose' }, c.paragraphs.map(p => el('p', {}, p)))),
+        pic);
     })));
 
-  const sheet = el('div', { class: 'sheet' },
-    el('header', { class: 'title-block' },
-      el('h2', {}, HISTORY.title), el('p', { class: 'lede' }, HISTORY.lede), el('span', { class: 'ornament' })),
-    index,
-    el('div', { class: 'hist-body' }, plate, el('div', { class: 'hist-text' }, sections, nextLinks())));
-
   const page = el('article', { class: 'page history', id: `page-${place.id}`, 'aria-label': HISTORY.title, tabindex: '-1' },
-    topbar('Elazığ - Merkez'), sheet);
+    topbar('Elazığ - Merkez'),
+    el('div', { class: 'sheet' },
+      el('header', { class: 'hist-head' }, el('h2', {}, HISTORY.title), el('p', { class: 'lede' }, HISTORY.lede)),
+      index,
+      el('div', { class: 'hist-body' }, sections, nextLinks())));
 
-  const show = file => {
-    if (!plates[file]) return;
-    for (const [f, fig] of Object.entries(plates)) fig.classList.toggle('on', f === file);
-  };
-  show(HISTORY.sections[0].chapters[0].photo);
   const io = new IntersectionObserver(es => {
     for (const e of es) {
       if (!e.isIntersecting) continue;
-      show(e.target.dataset.photo);
-      const sid = e.target.closest('.hist-section').dataset.s;
+      const sid = e.target.dataset.s;
       for (const a of links) {
         a.classList.toggle('on', a.dataset.s === sid);
         // narrow screens scroll the index sideways; keep the active item in view
         if (a.dataset.s === sid && index.scrollWidth > index.clientWidth) index.scrollTo({ left: a.offsetLeft - (index.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
       }
     }
-  }, { root: page, rootMargin: '-40% 0px -55% 0px' });
-  chapters.forEach(c => io.observe(c));
+  }, { root: page, rootMargin: '-30% 0px -65% 0px' });
+  page.querySelectorAll('.hist-section').forEach(x => io.observe(x));
   return page;
 }
 
