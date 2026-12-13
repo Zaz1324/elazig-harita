@@ -110,7 +110,39 @@ export async function mountBowl(canvas, src, page, anchor, { fill = 0.62 } = {})
   action.clampWhenFinished = true;
   action.play();
 
+  // each almond falls straight to its first contact; keep the original y values to lift that fall later
+  const falls = clip.tracks.filter(tr => tr.name.startsWith('Badem') && tr.name.endsWith('.position')).map(tr => {
+    const y = i => tr.values[i * 3 + 1];
+    let hit = tr.times.length - 1;
+    for (let i = 2; i < tr.times.length - 1; i++) {
+      const before = y(i - 1) - y(i), after = y(i) - y(i + 1);
+      if (before > 0.05 && after < before * 0.6) { hit = i; break; }
+    }
+    return { tr, hit, orig: tr.values.slice() };
+  });
+  // lift the free fall so every almond enters from above the top edge of the screen; landing keyframes stay as they are
+  const liftFalls = topY => {
+    for (const { tr, hit, orig } of falls) {
+      const extra = Math.max(0, topY - orig[1]);
+      const t0 = tr.times[0], span = tr.times[hit] - t0 || 1;
+      for (let i = 0; i <= hit; i++) {
+        const s = (tr.times[i] - t0) / span;
+        tr.values[i * 3 + 1] = orig[i * 3 + 1] + extra * (1 - s) * (1 - s);
+      }
+    }
+  };
+
   const P = new THREE.Vector3();
+  const probe = new THREE.Vector3();
+  // world height at the bowl that projects onto the top edge of the canvas
+  const topAtBowl = () => {
+    let lo = P.y, hi = P.y + 200;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (probe.set(P.x, mid, P.z).project(camera).y < 1) lo = mid; else hi = mid;
+    }
+    return hi;
+  };
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -127,6 +159,8 @@ export async function mountBowl(canvas, src, page, anchor, { fill = 0.62 } = {})
     root.position.copy(P);
     shadow.position.set(P.x, P.y + 0.002, P.z);
     shadow.scale.setScalar(bowlWidth * k * 1.25);
+    // margin of about two almond lengths so none shows before it falls in
+    liftFalls((topAtBowl() - P.y) / k + 1.8);
   };
 
   // pour once, then the full bowl turns slowly
