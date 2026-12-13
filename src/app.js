@@ -110,6 +110,7 @@ function glassCard(title, summary, body, side) {
 }
 
 function buildPlace(place) {
+  if (place.embed) return buildEmbed(place);
   const files = place.photos.filter(f => credits[f]);
   const first = place.paragraphs[0]?.split(/(?<=\.)\s/)[0] ?? '';
   const left = el('div', { class: 'cards left' },
@@ -183,10 +184,20 @@ function pageFor(place) {
 }
 
 // ---------- transitions ----------
+// a place that ships as its own self-contained page fills the screen; load it only on first open
+function buildEmbed(place) {
+  const frame = el('iframe', { class: 'embed', title: place.name, allow: 'fullscreen' });
+  const page = el('article', { class: 'place-view embed-view', id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' }, frame, topbar(''));
+  new MutationObserver(() => {
+    if (page.classList.contains('open') && !frame.src) frame.src = place.embed;
+  }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  return page;
+}
+
 function showPlace(place) {
   // the history page covers the map; model views sit on the live terrain
   // the history page and pages with their own backdrop hide the map, so stop drawing it
-  const covered = place.id === 'tarihce' || !!place.backdrop;
+  const covered = place.id === 'tarihce' || !!place.backdrop || !!place.embed;
   map?.pause(covered);
   map?.orbit(!covered && !reduced);
   map?.lowRes(!covered);

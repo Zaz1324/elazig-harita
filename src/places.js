@@ -36,7 +36,7 @@ export const PLACES = [
   "photos": [
    "kale-01.jpg", "kale-02.jpg", "kale-03.jpg", "kale-04.jpg", "kale-05.jpg", "kale-06.jpg", "kale-07.jpg", "kale-08.jpg"
   ],
-  "backdrop": { "src": "assets/photos/kale-01.jpg" },
+  "embed": "assets/harput/galeri.html",
   "sources": [
    {
     "title": "Elazığ İl Kültür ve Turizm Müdürlüğü, \"Harput\"",
