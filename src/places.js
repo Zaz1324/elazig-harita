@@ -125,7 +125,7 @@ export const PLACES = [
     "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/liste?cityId=23"
    }
   ],
-  "backdrop": { "src": "assets/backdrops/badem-sekerci.jpg", "note": "Temsili görsel: 17.-18. yüzyıl çarşısında bir şekerci dükkânı. Yapay zekâ ile üretilmiştir (Higgsfield), belgesel fotoğraf değildir." },
+  "backdrop": { "src": "assets/backdrops/badem-sekerci.jpg", "width": 2048, "height": 1152, "table": { "x": 0.5, "y": 0.71, "w": 0.26 }, "note": "Temsili görsel: 17.-18. yüzyıl üslubunda seçkin bir şekerci dükkânı. Yapay zekâ ile üretilmiştir (Higgsfield), belgesel fotoğraf değildir." },
   "model": {
    "src": "assets/models/badem_sekeri.glb",
    "alt": "Badem şekerinin üç boyutlu modeli",

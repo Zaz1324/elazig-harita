@@ -133,6 +133,20 @@ function buildPlace(place) {
     el('header', { class: 'place-title' }, el('h2', {}, place.name), el('p', {}, place.lede)),
     stage, left, right, nextLinks());
 
+  // keep the model standing on the table painted in the backdrop
+  if (bd?.table) {
+    const t = bd.table;
+    page.style.setProperty('--tx', `${t.x * 100}%`);
+    page.style.setProperty('--ty', `${t.y * 100}%`);
+    const fitTable = () => {
+      const k = Math.max(innerWidth / bd.width, innerHeight / bd.height);
+      const w = t.w * bd.width * k;
+      stage.style.setProperty('--tw', `${w.toFixed(1)}px`);
+    };
+    addEventListener('resize', fitTable);
+    fitTable();
+  }
+
   const src = place.model?.src || `assets/models/${place.id}.glb`;
   fetch(src, { method: 'HEAD' }).then(r => {
     if (!r.ok) throw new Error('no model');
