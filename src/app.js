@@ -341,12 +341,38 @@ function placeFlat(meta) {
   update();
 }
 
+// fetch every asset into the browser cache so pages open at once
+async function preloadAll(onProgress) {
+  const list = await fetch('preload.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []);
+  const total = list.reduce((n, [, size]) => n + size, 0) || 1;
+  let done = 0;
+  const queue = [...list];
+  const worker = async () => {
+    for (let item; (item = queue.shift());) {
+      const [url, size] = item;
+      try {
+        const r = await fetch(url);
+        await r.arrayBuffer();
+      } catch {}
+      done += size;
+      onProgress(done / total);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  // warm the lazy page modules too
+  await Promise.all([import('./kilim.js'), import('./model.js')]).catch(() => {});
+}
+
 // ---------- boot ----------
 async function boot() {
   buildHotspots();
   mountChat();
   credits = Object.fromEntries((await fetch('assets/photos/credits.json').then(r => r.json()).catch(() => [])).map(c => [c.file, c]));
-  const setP = p => loader.style.setProperty('--p', p);
+  // the bar shows map setup and the whole-site preload together
+  let mapP = 0, preP = 0;
+  const show = () => loader.style.setProperty('--p', 0.05 + 0.95 * (mapP * 0.3 + preP * 0.7));
+  const setP = p => { mapP = p; show(); };
+  const preloading = preloadAll(p => { preP = p; show(); });
   setP(0.3);
 
   const canvas = $('.map canvas');
@@ -396,6 +422,7 @@ async function boot() {
     placeFlat(await fetch('assets/terrain/meta.json').then(r => r.json()));
   }
   setP(1);
+  await preloading;
   await wait(250);
   loader.classList.add('done');
   addEventListener('hashchange', () => route());

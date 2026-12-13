@@ -14,3 +14,28 @@ frontend:
   cache:
     paths:
       - node_modules/**/*
+  customHeaders:
+    - pattern: '**/*.html'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=0, must-revalidate'
+    - pattern: 'index.html'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=0, must-revalidate'
+    - pattern: 'preload.json'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=0, must-revalidate'
+    - pattern: 'js/**'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=31536000, immutable'
+    - pattern: 'css/**'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=31536000, immutable'
+    - pattern: 'assets/**'
+      headers:
+        - key: Cache-Control
+          value: 'public, max-age=86400'
