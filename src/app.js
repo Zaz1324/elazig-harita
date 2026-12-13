@@ -147,6 +147,19 @@ function buildPlace(place) {
     fitTable();
   }
 
+  if (place.pour) {
+    const pourCanvas = el('canvas', { class: 'pour', 'aria-hidden': 'true' });
+    page.prepend(pourCanvas);
+    stage.hidden = true;
+    const t = bd.table;
+    const anchor = () => {
+      const k = Math.max(innerWidth / bd.width, innerHeight / bd.height);
+      return { x: innerWidth * t.x, y: innerHeight * t.y, w: t.w * bd.width * k };
+    };
+    import('./model.js').then(m => m.mountPour(pourCanvas, place.pour.src, page, anchor)).catch(console.error);
+    return page;
+  }
+
   const src = place.model?.src || `assets/models/${place.id}.glb`;
   fetch(src, { method: 'HEAD' }).then(r => {
     if (!r.ok) throw new Error('no model');
