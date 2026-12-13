@@ -91,28 +91,50 @@ function buildHistory(place) {
   return page;
 }
 
+function glassCard(title, summary, body, side) {
+  const id = `card-${Math.random().toString(36).slice(2, 8)}`;
+  const head = el('button', { class: 'card-head', type: 'button', 'aria-expanded': 'false', 'aria-controls': id },
+    el('span', { class: 'card-title' }, title), el('span', { class: 'card-summary' }, summary),
+    el('span', { class: 'card-toggle', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>' }));
+  const card = el('section', { class: `glass ${side}` }, head, el('div', { class: 'card-body', id }, el('div', { class: 'card-inner' }, body)));
+  head.addEventListener('click', () => {
+    const open = !card.classList.contains('open');
+    for (const c of card.closest('.place-view').querySelectorAll('.glass.open')) {
+      c.classList.remove('open');
+      $('.card-head', c).setAttribute('aria-expanded', 'false');
+    }
+    card.classList.toggle('open', open);
+    head.setAttribute('aria-expanded', String(open));
+  });
+  return card;
+}
+
 function buildPlace(place) {
   const files = place.photos.filter(f => credits[f]);
-  const right = el('div', { class: 'rail right', 'aria-hidden': 'true' });
-  const left = el('div', { class: 'rail left', 'aria-hidden': 'true' });
-  if (files[0]) right.append(photo(files[0], 'on'));
-  if (files[1]) left.append(photo(files[1], 'on'));
+  const first = place.paragraphs[0]?.split(/(?<=\.)\s/)[0] ?? '';
+  const left = el('div', { class: 'cards left' },
+    glassCard('Hakkında', first, el('div', { class: 'prose' }, place.paragraphs.map(p => el('p', {}, p))), 'left'),
+    glassCard('Künye', place.facts.slice(0, 2).map(f => f[1]).join(' · '),
+      el('dl', { class: 'facts' }, place.facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))), 'left'));
+  const right = el('div', { class: 'cards right' },
+    files.length ? glassCard('Görseller', `${files.length} fotoğraf`, el('div', { class: 'card-photos' }, files.map(f => photo(f))), 'right') : null,
+    glassCard('Kaynaklar', `${place.sources.length} kaynak`, el('ol', { class: 'card-sources' }, place.sources.map(s => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title))),
+      files.length ? el('p', { class: 'card-credits' }, files.map(f => credits[f]).map(c => `${c.description_tr} ${c.author}, ${c.license}. `)) : null), 'right'));
 
-  const model = place.model ? el('figure', { class: 'model-stage' }, el('canvas', { 'aria-label': place.model.alt, role: 'img' }), el('figcaption', {}, place.model.caption)) : null;
+  const canvas = el('canvas', { 'aria-label': `${place.name}, üç boyutlu model`, role: 'img' });
+  const status = el('p', { class: 'stage-status' }, 'Model yükleniyor');
+  const stage = el('figure', { class: 'stage' }, canvas, status);
 
-  const sheet = el('div', { class: 'sheet' },
-    el('header', { class: 'column title-block' },
-      el('h2', {}, place.name), el('p', { class: 'lede' }, place.lede), el('span', { class: 'ornament' })),
-    el('div', { class: 'column' },
-      model,
-      el('div', { class: 'prose' }, place.paragraphs.map(p => el('p', {}, p))),
-      files[0] ? photo(files[0], 'inline-fig r') : null,
-      el('dl', { class: 'facts' }, place.facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
-      files[1] ? photo(files[1], 'inline-fig l') : null,
-      sourcesBlock(place.sources, files)));
+  const page = el('article', { class: 'place-view', id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' },
+    topbar(place.where),
+    el('header', { class: 'place-title' }, el('h2', {}, place.name), el('p', {}, place.lede)),
+    stage, left, right, nextLinks());
 
-  const page = el('article', { class: 'page', id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' }, topbar(place.where), left, right, sheet);
-  if (model) import('./model.js').then(m => m.mountModel($('canvas', model), place.model.src, page)).catch(() => model.remove());
+  const src = place.model?.src || `assets/models/${place.id}.glb`;
+  fetch(src, { method: 'HEAD' }).then(r => {
+    if (!r.ok) throw new Error('no model');
+    return import('./model.js').then(m => m.mountModel(canvas, src, page, place.model || {}));
+  }).then(() => status.remove()).catch(() => { status.textContent = '3B model yakında eklenecek'; stage.classList.add('empty'); });
   return page;
 }
 
@@ -126,6 +148,14 @@ function pageFor(place) {
 }
 
 // ---------- transitions ----------
+function showPlace(place) {
+  // the history page covers the map; model views sit on the live terrain
+  const paper = place.id === 'tarihce';
+  map?.pause(paper);
+  map?.orbit(!paper && !reduced);
+  map?.lowRes(!paper);
+}
+
 let busy = Promise.resolve();
 function setChrome(visible) {
   for (const c of chrome) c.style.opacity = visible ? '' : '0';
@@ -147,7 +177,7 @@ async function open(place, { instant = false } = {}) {
   }
   page.scrollTop = 0;
   page.classList.add('open');
-  map?.pause(true);
+  showPlace(place);
   await wait(900);
   veil.style.opacity = 0;
   page.focus({ preventScroll: true });
@@ -157,6 +187,8 @@ async function close(place) {
   const page = pages[place.id];
   veil.style.opacity = 1;
   page.classList.remove('open');
+  map?.orbit(false);
+  map?.lowRes(false);
   await wait(reduced ? 200 : 700);
   map?.pause(false);
   if (map && !reduced) {
@@ -183,6 +215,7 @@ async function swap(from, to) {
   map?.jumpTo(to.lon, to.lat);
   page.scrollTop = 0;
   page.classList.add('open');
+  showPlace(to);
   await wait(400);
   veil.style.opacity = 0;
   await wait(600);
@@ -217,7 +250,7 @@ function buildHotspots() {
 function placeFlat(meta) {
   // 2D fallback: background-size cover on the satellite image
   const mercY = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-  const imgAR = 1344 / 1152;
+  const imgAR = 5632 / 5120;
   const update = () => {
     const w = innerWidth, h = innerHeight, s = Math.max(w / imgAR, h);
     const iw = s * imgAR, ih = s, ox = (w - iw) / 2, oy = (h - ih) / 2;
@@ -245,10 +278,18 @@ async function boot() {
     if (!canvas.getContext('webgl2')) throw new Error('webgl2');
     const { createMap } = await import('./map.js');
     const lons = PLACES.map(p => p.lon), lats = PLACES.map(p => p.lat);
-    const spanKm = Math.max((Math.max(...lons) - Math.min(...lons)) * 87, (Math.max(...lats) - Math.min(...lats)) * 111) * 1.08;
-    const focus = { lon: (Math.max(...lons) + Math.min(...lons)) / 2, lat: (Math.max(...lats) + Math.min(...lats)) / 2 - 0.02, spanKm };
+    const spanKm = Math.max((Math.max(...lons) - Math.min(...lons)) * 87, (Math.max(...lats) - Math.min(...lats)) * 111) * 1.0;
+    const focus = { lon: (Math.max(...lons) + Math.min(...lons)) / 2 - 0.03, lat: (Math.max(...lats) + Math.min(...lats)) / 2 + 0.01, spanKm };
     map = await createMap(canvas, { mobile, onProgress: setP, focus });
+    let mastBox;
+    const measure = () => {
+      const mh = $('.masthead').getBoundingClientRect();
+      mastBox = { x: mh.left + mh.width / 2, y: mh.bottom + 36, stem: 36, w: mh.width, h: mh.height };
+      for (const it of items) it.w = it.h = 0;
+    };
+    addEventListener('resize', () => measure());
     const items = [...hotspotLayer.children].map(b => ({ b, p: PLACES.find(q => q.id === b.dataset.id), label: $('.label', b) }));
+    measure();
     map.onFrame = () => {
       for (const it of items) {
         const pt = map.project(it.p.lon, it.p.lat, 0.15, {});
@@ -257,7 +298,7 @@ async function boot() {
         it.h ||= it.label.offsetHeight;
       }
       // lift labels on longer stems until they do not overlap
-      const placed = [];
+      const placed = [mastBox];
       const base = mobile ? 26 : 36;
       for (const it of [...items].sort((a, c) => c.y - a.y)) {
         let stem = base;

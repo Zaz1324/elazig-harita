@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-const W = 100; // world width in units (about 107 km)
 const KM_PER_UNIT = 1.07;
 const EXAG = 2.2;
 const SKY = new THREE.Color('#c9c2b6');
@@ -13,16 +12,18 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
     fetch('assets/terrain/height.bin').then(r => r.arrayBuffer()),
   ]);
   const heights = new Uint16Array(heightBuf);
-  const D = W * (mercY(meta.north) - mercY(meta.south)) / ((meta.east - meta.west) * Math.PI / 180);
+  const W = (meta.east - meta.west) * 111.32 * Math.cos(((meta.north + meta.south) / 2) * Math.PI / 180) / KM_PER_UNIT;
+  const D = (meta.north - meta.south) * 110.57 / KM_PER_UNIT;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
+  const dpr = Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.5);
+  renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(SKY, 90, 230);
+  scene.fog = new THREE.Fog(SKY, 150, 400);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 500);
 
@@ -44,12 +45,12 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
     return new THREE.Vector3((u - 0.5) * W, hAt(u, v) + lift, (v - 0.5) * D);
   };
 
-  const geo = new THREE.PlaneGeometry(W, D, meta.width - 1, meta.height - 1);
+  // phones get a coarser mesh
+  const step = mobile ? 3 : 2;
+  const geo = new THREE.PlaneGeometry(W, D, Math.floor((meta.width - 1) / step), Math.floor((meta.height - 1) / step));
   geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    pos.setY(i, ((heights[i] - meta.minH) / 1000 / KM_PER_UNIT) * EXAG);
-  }
+  const pos = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, hAt(uv.getX(i), 1 - uv.getY(i)));
   geo.computeVertexNormals();
 
   const tex = await new THREE.TextureLoader().loadAsync(mobile ? 'assets/terrain/sat-sm.jpg' : 'assets/terrain/sat.jpg');
@@ -57,15 +58,14 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
-  const mat = new THREE.MeshLambertMaterial({ map: tex, transparent: true });
+  const mat = new THREE.MeshLambertMaterial({ map: tex });
   mat.onBeforeCompile = s => {
     s.uniforms.edgeColor = { value: SKY };
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nuniform vec3 edgeColor;')
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         float e = min(min(vMapUv.x, 1.0 - vMapUv.x), min(vMapUv.y, 1.0 - vMapUv.y));
-        gl_FragColor.rgb = mix(edgeColor, gl_FragColor.rgb, smoothstep(0.0, 0.16, e));
-        gl_FragColor.a *= smoothstep(0.0, 0.1, e);`);
+        gl_FragColor.rgb = mix(edgeColor, gl_FragColor.rgb, smoothstep(0.0, 0.05, e));`);
   };
   scene.add(new THREE.Mesh(geo, mat));
 
@@ -90,10 +90,6 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
     cloudGroup.add(sp);
     return sp;
   };
-  const nClouds = mobile ? 26 : 44;
-  for (let i = 0; i < nClouds; i++) {
-    addCloud((rnd() - 0.5) * W * 1.2, 11 + rnd() * 5, (rnd() - 0.5) * D * 1.2, 9 + rnd() * 14, 0.22 + rnd() * 0.3);
-  }
 
   // camera rig
   const rig = {
@@ -135,10 +131,10 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
     rig.az = portrait ? -Math.PI / 2 : 0;
     rig.tilt = portrait ? 1.08 : 0.95;
     overview.dist = portrait
-      ? Math.max(span * 0.5 / (tv * camera.aspect) * 0.68, span * 0.4 / tv)
+      ? Math.max(span * 0.5 / (tv * camera.aspect) * 0.8, span * 0.5 / tv)
       : Math.max(span / 2 / (tv * camera.aspect), span * 0.42 / tv);
-    scene.fog.near = overview.dist * 0.95;
-    scene.fog.far = overview.dist * 2.8;
+    scene.fog.near = overview.dist * 1.6;
+    scene.fog.far = overview.dist * 5;
     if (!flight && !closeView) rig.dist = overview.dist;
     camera.updateProjectionMatrix();
   }
@@ -183,7 +179,7 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
       const p = geoToWorld(lon, lat);
       const from = { pos: camera.position.clone(), look: rig.target.clone() };
       // close shot: low and slightly south of the place
-      const close = { pos: p.clone().add(new THREE.Vector3(0, 2.2, 3.4)), look: p.clone() };
+      const close = { pos: p.clone().add(new THREE.Vector3(0, 7, 10)), look: p.clone() };
       // a dense bank of cloud the camera passes through on the way down
       const bank = [];
       if (!reverse) {
@@ -222,14 +218,15 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
 
   function jumpTo(lon, lat) {
     const p = geoToWorld(lon, lat);
-    camera.position.copy(p).add(new THREE.Vector3(0, 2.2, 3.4));
+    camera.position.copy(p).add(new THREE.Vector3(0, 7, 10));
     camera.lookAt(p);
     rig.target.copy(p);
     closeView = true;
   }
 
   // render loop, paused while a page covers the map
-  let paused = false, raf = 0;
+  let paused = false, raf = 0, orbit = false, lastT = 0;
+  const UP = new THREE.Vector3(0, 1, 0);
   const projected = new THREE.Vector3();
   let onFrame = null;
   function frame(now) {
@@ -239,6 +236,13 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
     pointer.sy += (pointer.y - pointer.sy) * 0.04;
     if (flight) flight(now);
     else if (!closeView) { rigPosition(camera.position, rig, now - started); camera.lookAt(rig.target); }
+    else if (orbit) {
+      // slow turn around the place while its model is shown
+      const a = Math.min(50, now - (lastT || now)) * 0.00004;
+      camera.position.sub(rig.target).applyAxisAngle(UP, a).add(rig.target);
+      camera.lookAt(rig.target);
+    }
+    lastT = now;
     for (const c of cloudGroup.children) {
       c.position.x += c.userData.speed * 0.016;
       if (c.position.x > W * 0.65) c.position.x = -W * 0.65;
@@ -263,6 +267,9 @@ export async function createMap(canvas, { mobile, onProgress, focus }) {
     project,
     set onFrame(f) { onFrame = f; },
     pause(v) { paused = v; },
+    // the terrain is only a blurred backdrop behind model views
+    lowRes(v) { renderer.setPixelRatio(v ? Math.min(dpr, 0.6) : dpr); resize(); },
+    orbit(v) { orbit = v; },
     get busy() { return !!flight; },
     get closeView() { return closeView; },
     resetView() { closeView = false; rig.target.copy(overview.target); },

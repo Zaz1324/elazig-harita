@@ -128,7 +128,8 @@ export const PLACES = [
   "model": {
    "src": "assets/models/badem_sekeri.glb",
    "alt": "Badem şekerinin üç boyutlu modeli",
-   "caption": "Badem şekeri, üç boyutlu model"
+   "caption": "Badem şekeri, üç boyutlu model",
+  "tilt": [0.35, 0, 1.5708]
   }
  },
  {

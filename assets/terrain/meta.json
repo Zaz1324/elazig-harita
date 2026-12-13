@@ -1,11 +1,11 @@
 {
- "width": 448,
- "height": 384,
- "minH": 533,
- "maxH": 2455,
- "west": 38.84765625,
- "east": 40.078125,
- "north": 38.95940879245422,
- "south": 38.13455657705413,
+ "width": 704,
+ "height": 640,
+ "minH": 528,
+ "maxH": 2921,
+ "west": 38.49609375,
+ "east": 40.4296875,
+ "north": 39.23225314171489,
+ "south": 37.85750715625204,
  "source": "DEM: Mapzen/AWS Terrain Tiles (SRTM et al.). Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0"
 }
