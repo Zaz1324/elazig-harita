@@ -127,8 +127,7 @@ function buildPlace(place) {
 
   const bd = place.backdrop;
   const page = el('article', { class: `place-view${bd ? ' has-backdrop' : ''}`, id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' },
-    bd ? el('img', { class: 'backdrop', src: bd.src, alt: '', decoding: 'async' }) : null,
-    bd ? el('p', { class: 'backdrop-note' }, bd.note) : null,
+    bd ? el('img', { class: 'backdrop', src: bd.src, alt: '', decoding: 'async', draggable: 'false' }) : null,
     topbar(place.where),
     el('header', { class: 'place-title' }, el('h2', {}, place.name), el('p', {}, place.lede)),
     stage, left, right, nextLinks());

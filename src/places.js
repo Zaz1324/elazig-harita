@@ -36,7 +36,7 @@ export const PLACES = [
   "photos": [
    "kale-01.jpg", "kale-02.jpg", "kale-03.jpg", "kale-04.jpg", "kale-05.jpg", "kale-06.jpg", "kale-07.jpg", "kale-08.jpg"
   ],
-  "backdrop": { "src": "assets/photos/kale-01.jpg", "note": "Fotoğraf: Aydınlık. Bu sayfadaki fotoğrafların telif hakları kaynaklarına aittir." },
+  "backdrop": { "src": "assets/photos/kale-01.jpg" },
   "sources": [
    {
     "title": "Elazığ İl Kültür ve Turizm Müdürlüğü, \"Harput\"",
@@ -124,7 +124,7 @@ export const PLACES = [
     "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/liste?cityId=23"
    }
   ],
-  "backdrop": { "src": "assets/backdrops/badem-sekerci.jpg", "width": 2048, "height": 1152, "table": { "x": 0.43, "y": 0.66, "w": 0.19 }, "note": "Temsili görsel: 18. yüzyıl üslubunda seçkin bir şekerci dükkânı. Yapay zekâ ile üretilmiştir (Higgsfield), belgesel fotoğraf değildir." },
+  "backdrop": { "src": "assets/backdrops/badem-sekerci.jpg", "width": 2048, "height": 1152, "table": { "x": 0.43, "y": 0.66, "w": 0.19 } },
   "pour": {
    "src": "assets/models/cini-badem.glb",
    "alt": "Badem şekerinin üç boyutlu modeli",

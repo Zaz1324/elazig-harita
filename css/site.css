@@ -369,14 +369,9 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
 .place-view.open .backdrop { animation: drift 40s linear both; }
 @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
 .place-view.has-backdrop::before { background: linear-gradient(to bottom, rgba(20, 14, 9, 0.62), rgba(20, 14, 9, 0.2) 34%, transparent 48%, transparent 70%, rgba(20, 14, 9, 0.55)); }
-.backdrop-note {
-  position: fixed; left: clamp(1rem, 3vw, 2.6rem); bottom: clamp(0.8rem, 2vw, 1.2rem); z-index: 1; margin: 0; max-width: 34ch;
-  font-size: 0.85rem; line-height: 1.35; color: rgba(251, 246, 236, 0.72);
-}
 
 @media (max-width: 960px) {
-  .backdrop-note { position: static; grid-row: 7; padding-bottom: 1rem; }
-  .place-view {
+    .place-view {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto 46vh auto auto auto;
     grid-template-areas: "bar" "title" "stage" "left" "right" "next";
@@ -424,3 +419,8 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
   .has-backdrop .cards { align-self: start; padding-top: 1rem; }
   .has-backdrop.place-view { grid-template-columns: minmax(14rem, 18rem) 1fr minmax(14rem, 18rem); }
 }
+
+/* dragging on a place page must not paint the whole screen with the selection colour */
+.place-view { -webkit-user-select: none; user-select: none; }
+.place-view .card-body { -webkit-user-select: text; user-select: text; }
+.place-view .backdrop, .place-view canvas { -webkit-user-drag: none; }
