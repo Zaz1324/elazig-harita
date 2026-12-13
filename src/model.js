@@ -129,8 +129,7 @@ export async function mountBowl(canvas, src, page, anchor, { fill = 0.62 } = {})
     shadow.scale.setScalar(bowlWidth * k * 1.25);
   };
 
-  // loop: pour, hold the full bowl a moment, pour again; the bowl turns slowly all the time
-  const HOLD = 4;
+  // pour once, then the full bowl turns slowly
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const render = () => renderer.render(scene, camera);
   let t = 0, last = 0;
@@ -139,9 +138,10 @@ export async function mountBowl(canvas, src, page, anchor, { fill = 0.62 } = {})
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     t += dt;
-    if (t > clip.duration + HOLD) t = 0;
     mixer.setTime(Math.max(0, Math.min(clip.duration - 0.001, t)));
-    root.rotation.y += dt * 0.35;
+    // ease the turn in after the last almond lands
+    const spin = Math.min(1, Math.max(0, (t - clip.duration) / 1.5));
+    root.rotation.y += dt * 0.35 * spin * spin;
     render();
   };
   const pour = () => {
