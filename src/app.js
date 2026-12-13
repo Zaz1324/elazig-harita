@@ -1,0 +1,294 @@
+import { PLACES, HISTORY } from './places.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'html') n.innerHTML = v;
+    else n.setAttribute(k, v);
+  }
+  n.append(...kids.flat().filter(k => k != null));
+  return n;
+};
+const BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+
+let credits = {};
+let map = null;
+let current = null;
+const loader = $('.loader');
+const veil = $('.veil');
+const hotspotLayer = $('.hotspots');
+const chrome = [$('.masthead'), $('.map-help'), hotspotLayer];
+
+function photo(file, cls = '') {
+  const c = credits[file];
+  const cap = c ? `${c.description_tr}` : '';
+  return el('figure', { class: cls },
+    el('img', { src: `assets/photos/${file}`, alt: cap, loading: 'lazy', decoding: 'async' }),
+    el('figcaption', {}, cap));
+}
+
+// ---------- pages ----------
+function topbar(where) {
+  const back = el('button', { class: 'back', type: 'button', html: `${BACK_ICON}<span>Haritaya dön</span>` });
+  back.addEventListener('click', () => { location.hash = ''; });
+  return el('div', { class: 'topbar' }, back, el('span', { class: 'where' }, where));
+}
+
+function sourcesBlock(sources, photos) {
+  const used = photos.map(f => credits[f]).filter(Boolean);
+  return el('footer', { class: 'colophon' },
+    el('h4', {}, 'Kaynaklar'),
+    el('ol', {}, sources.map(s => el('li', {}, s.url ? el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title) : s.title))),
+    used.length ? [el('h4', {}, 'Görseller'),
+      el('ul', {}, used.map(c => el('li', {}, `${c.description_tr} - ${c.author}, `, el('a', { href: c.source_url, target: '_blank', rel: 'noopener' }, c.license), '.')))] : null,
+    nextLinks());
+}
+
+function nextLinks() {
+  return el('nav', { class: 'next', 'aria-label': 'Diğer yerler' },
+    PLACES.filter(p => p.id !== current).map(p => el('a', { href: `#/${p.id}` }, p.name)));
+}
+
+function buildHistory(place) {
+  const files = HISTORY.photos.filter(f => credits[f]);
+  const left = el('div', { class: 'rail left', 'aria-hidden': 'true' });
+  const right = el('div', { class: 'rail right', 'aria-hidden': 'true' });
+  // two photos per chapter, one per side
+  const pairs = HISTORY.chapters.map((_, i) => [files[(i * 2) % files.length], files[(i * 2 + 1) % files.length]]);
+  pairs.forEach(([a, b]) => {
+    if (a) left.append(photo(a));
+    if (b) right.append(photo(b));
+  });
+  [...left.children].forEach((f, i) => (f.dataset.i = i));
+  [...right.children].forEach((f, i) => (f.dataset.i = i));
+
+  const chapters = HISTORY.chapters.map((c, i) => el('section', { class: 'chapter', 'data-i': i },
+    el('span', { class: 'era' }, c.era),
+    el('h3', {}, c.title),
+    el('div', { class: 'prose' }, c.paragraphs.map(p => el('p', {}, p))),
+    pairs[i][i % 2] ? photo(pairs[i][i % 2], `inline-fig ${i % 2 ? 'r' : 'l'}`) : null));
+
+  const sheet = el('div', { class: 'sheet' },
+    el('header', { class: 'column title-block' },
+      el('h2', {}, HISTORY.title), el('p', { class: 'lede' }, HISTORY.lede), el('span', { class: 'ornament' })),
+    el('div', { class: 'column' }, chapters, sourcesBlock(HISTORY.sources, files)));
+
+  const page = el('article', { class: 'page', id: `page-${place.id}`, 'aria-label': HISTORY.title, tabindex: '-1' },
+    topbar('Elazığ - Merkez'), left, right, sheet);
+
+  const show = i => {
+    for (const rail of [left, right]) for (const f of rail.children) f.classList.toggle('on', +f.dataset.i === i);
+  };
+  show(0);
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) show(+e.target.dataset.i);
+  }, { root: page, rootMargin: '-45% 0px -45% 0px' });
+  chapters.forEach(c => io.observe(c));
+  return page;
+}
+
+function buildPlace(place) {
+  const files = place.photos.filter(f => credits[f]);
+  const right = el('div', { class: 'rail right', 'aria-hidden': 'true' });
+  const left = el('div', { class: 'rail left', 'aria-hidden': 'true' });
+  if (files[0]) right.append(photo(files[0], 'on'));
+  if (files[1]) left.append(photo(files[1], 'on'));
+
+  const model = place.model ? el('figure', { class: 'model-stage' }, el('canvas', { 'aria-label': place.model.alt, role: 'img' }), el('figcaption', {}, place.model.caption)) : null;
+
+  const sheet = el('div', { class: 'sheet' },
+    el('header', { class: 'column title-block' },
+      el('h2', {}, place.name), el('p', { class: 'lede' }, place.lede), el('span', { class: 'ornament' })),
+    el('div', { class: 'column' },
+      model,
+      el('div', { class: 'prose' }, place.paragraphs.map(p => el('p', {}, p))),
+      files[0] ? photo(files[0], 'inline-fig r') : null,
+      el('dl', { class: 'facts' }, place.facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
+      files[1] ? photo(files[1], 'inline-fig l') : null,
+      sourcesBlock(place.sources, files)));
+
+  const page = el('article', { class: 'page', id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' }, topbar(place.where), left, right, sheet);
+  if (model) import('./model.js').then(m => m.mountModel($('canvas', model), place.model.src, page)).catch(() => model.remove());
+  return page;
+}
+
+const pages = {};
+function pageFor(place) {
+  if (!pages[place.id]) {
+    pages[place.id] = place.id === 'tarihce' ? buildHistory(place) : buildPlace(place);
+    document.body.append(pages[place.id]);
+  }
+  return pages[place.id];
+}
+
+// ---------- transitions ----------
+let busy = Promise.resolve();
+function setChrome(visible) {
+  for (const c of chrome) c.style.opacity = visible ? '' : '0';
+  hotspotLayer.style.pointerEvents = 'none';
+  for (const b of hotspotLayer.children) b.tabIndex = visible ? 0 : -1;
+}
+
+async function open(place, { instant = false } = {}) {
+  const page = pageFor(place);
+  setChrome(false);
+  if (map && !instant && !reduced) {
+    await map.flyTo(place.lon, place.lat, { onCloud: k => (veil.style.opacity = smooth(0.5, 0.97, k)) });
+  } else {
+    if (map) map.jumpTo(place.lon, place.lat);
+    veil.style.transition = 'opacity .5s';
+    veil.style.opacity = 1;
+    await wait(instant ? 0 : 450);
+    veil.style.transition = '';
+  }
+  page.scrollTop = 0;
+  page.classList.add('open');
+  map?.pause(true);
+  await wait(900);
+  veil.style.opacity = 0;
+  page.focus({ preventScroll: true });
+}
+
+async function close(place) {
+  const page = pages[place.id];
+  veil.style.opacity = 1;
+  page.classList.remove('open');
+  await wait(reduced ? 200 : 700);
+  map?.pause(false);
+  if (map && !reduced) {
+    await map.flyOut(place.lon, place.lat, { duration: 2400, onCloud: k => (veil.style.opacity = 1 - smooth(0, 0.35, k)) });
+  } else {
+    map?.resetView();
+    veil.style.transition = 'opacity .5s';
+    veil.style.opacity = 0;
+    await wait(500);
+    veil.style.transition = '';
+  }
+  veil.style.opacity = 0;
+  setChrome(true);
+  hotspotLayer.style.pointerEvents = '';
+  hotspotLayer.querySelector(`[data-id="${place.id}"]`)?.focus({ preventScroll: true });
+}
+
+async function swap(from, to) {
+  veil.style.transition = 'opacity .6s';
+  veil.style.opacity = 1;
+  await wait(600);
+  pages[from.id].classList.remove('open');
+  const page = pageFor(to);
+  map?.jumpTo(to.lon, to.lat);
+  page.scrollTop = 0;
+  page.classList.add('open');
+  await wait(400);
+  veil.style.opacity = 0;
+  await wait(600);
+  veil.style.transition = '';
+  page.focus({ preventScroll: true });
+}
+
+function route(first = false) {
+  const id = location.hash.replace(/^#\/?/, '');
+  const target = PLACES.find(p => p.id === id) || null;
+  const prev = PLACES.find(p => p.id === current) || null;
+  if (target === prev) return;
+  current = target?.id ?? null;
+  document.title = target ? `${target.name} - Elazığ` : 'Elazığ - Kuşbakışı';
+  busy = busy.then(() => {
+    if (target && prev) return swap(prev, target);
+    if (target) return open(target, { instant: first });
+    if (prev) return close(prev);
+  }).catch(console.error);
+}
+
+// ---------- hotspots ----------
+function buildHotspots() {
+  for (const p of PLACES) {
+    const b = el('button', { class: `hotspot${p.id === 'tarihce' ? ' center' : ''}`, type: 'button', 'data-id': p.id, 'aria-label': `${p.name}: ${p.lede}` },
+      el('span', { class: 'label' }, p.label || p.name), el('span', { class: 'stem' }), el('span', { class: 'pin' }));
+    b.addEventListener('click', () => { if (!map?.busy) location.hash = `#/${p.id}`; });
+    hotspotLayer.append(b);
+  }
+}
+
+function placeFlat(meta) {
+  // 2D fallback: background-size cover on the satellite image
+  const mercY = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  const imgAR = 1344 / 1152;
+  const update = () => {
+    const w = innerWidth, h = innerHeight, s = Math.max(w / imgAR, h);
+    const iw = s * imgAR, ih = s, ox = (w - iw) / 2, oy = (h - ih) / 2;
+    for (const b of hotspotLayer.children) {
+      const p = PLACES.find(q => q.id === b.dataset.id);
+      const u = (p.lon - meta.west) / (meta.east - meta.west);
+      const v = (mercY(meta.north) - mercY(p.lat)) / (mercY(meta.north) - mercY(meta.south));
+      b.style.setProperty('--x', `${ox + u * iw}px`);
+      b.style.setProperty('--y', `${oy + v * ih}px`);
+    }
+  };
+  addEventListener('resize', update);
+  update();
+}
+
+// ---------- boot ----------
+async function boot() {
+  buildHotspots();
+  credits = Object.fromEntries((await fetch('assets/photos/credits.json').then(r => r.json()).catch(() => [])).map(c => [c.file, c]));
+  const setP = p => loader.style.setProperty('--p', p);
+  setP(0.3);
+
+  const canvas = $('.map canvas');
+  try {
+    if (!canvas.getContext('webgl2')) throw new Error('webgl2');
+    const { createMap } = await import('./map.js');
+    const lons = PLACES.map(p => p.lon), lats = PLACES.map(p => p.lat);
+    const spanKm = Math.max((Math.max(...lons) - Math.min(...lons)) * 87, (Math.max(...lats) - Math.min(...lats)) * 111) * 1.08;
+    const focus = { lon: (Math.max(...lons) + Math.min(...lons)) / 2, lat: (Math.max(...lats) + Math.min(...lats)) / 2 - 0.02, spanKm };
+    map = await createMap(canvas, { mobile, onProgress: setP, focus });
+    const items = [...hotspotLayer.children].map(b => ({ b, p: PLACES.find(q => q.id === b.dataset.id), label: $('.label', b) }));
+    map.onFrame = () => {
+      for (const it of items) {
+        const pt = map.project(it.p.lon, it.p.lat, 0.15, {});
+        Object.assign(it, pt);
+        it.w ||= it.label.offsetWidth;
+        it.h ||= it.label.offsetHeight;
+      }
+      // lift labels on longer stems until they do not overlap
+      const placed = [];
+      const base = mobile ? 26 : 36;
+      for (const it of [...items].sort((a, c) => c.y - a.y)) {
+        let stem = base;
+        const hit = s => placed.some(q => Math.abs(q.x - it.x) < (q.w + it.w) / 2 + 6 && Math.abs((q.y - q.stem) - (it.y - s)) < (q.h + it.h) / 2 + 4);
+        for (let n = 0; n < 6 && hit(stem); n++) stem += it.h + 6;
+        it.stem = stem;
+        placed.push(it);
+        it.b.hidden = !it.visible;
+        it.b.style.setProperty('--x', `${it.x.toFixed(1)}px`);
+        it.b.style.setProperty('--y', `${it.y.toFixed(1)}px`);
+        it.b.style.setProperty('--stem', `${stem}px`);
+        const m = it.w / 2 + 10;
+        it.b.style.setProperty('--lx', `${(Math.min(innerWidth - m, Math.max(m, it.x)) - it.x).toFixed(1)}px`);
+      }
+    };
+  } catch (e) {
+    console.warn('3B harita açılamadı, düz görünüm kullanılıyor: ' + e);
+    $('.map').classList.add('flat');
+    placeFlat(await fetch('assets/terrain/meta.json').then(r => r.json()));
+  }
+  setP(1);
+  await wait(250);
+  loader.classList.add('done');
+  addEventListener('hashchange', () => route());
+  route(true);
+}
+
+$('.credit-link').addEventListener('click', () => $('dialog.credits').showModal());
+$('dialog.credits button').addEventListener('click', () => $('dialog.credits').close());
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+boot();
