@@ -117,11 +117,6 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1p
   text-shadow: 0 1px 10px rgba(30, 22, 15, 0.6); pointer-events: none;
   transition: opacity 0.8s var(--ease);
 }
-.credit-link {
-  position: fixed; z-index: 3; right: clamp(0.8rem, 2vw, 1.4rem); bottom: clamp(0.8rem, 2vw, 1.2rem);
-  color: rgba(251, 246, 236, 0.9); font-size: 0.92rem; background: none; border: 0; cursor: pointer; font-family: inherit;
-  text-decoration: underline; text-underline-offset: 0.2em;
-}
 
 .loader {
   position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
@@ -214,17 +209,6 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1p
 .next { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 4rem 0 4rem; padding: 1.4rem 0 0; border-top: 1px solid var(--rule); }
 .next a { font-size: 1.2rem; }
 
-/* credits dialog */
-dialog.credits {
-  width: min(40rem, 100% - 2rem); max-height: 80vh; padding: 2rem;
-  border: 1px solid var(--rule); background: var(--paper) var(--grain); color: var(--ink);
-  font-size: 0.95rem; line-height: 1.5;
-}
-dialog.credits::backdrop { background: rgba(43, 35, 28, 0.5); }
-dialog.credits h2 { margin: 0 0 1rem; font: 400 1.8rem/1.1 var(--display); }
-dialog.credits button { margin-top: 1rem; font: inherit; background: var(--ink); color: var(--paper); border: 0; padding: 0.55rem 1.1rem; cursor: pointer; }
-dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
-
 @media (max-width: 960px) {
   .hist-index { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-inline: 1.25rem; top: 3.2rem; }
   .hist-index a { font-size: 1.02rem; }
@@ -234,7 +218,6 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
   .history .prose { font-size: 1.18rem; }
   .hotspot .label { font-size: 0.85rem; letter-spacing: 0.08em; }
   .map-help { bottom: auto; top: auto; bottom: 3.2rem; width: max-content; }
-  .credit-link { left: 50%; right: auto; transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -330,9 +313,6 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
 .card-photos figure { margin: 0; }
 .card-photos img { display: block; width: 100%; height: auto; border-radius: 0.8rem; }
 .card-photos figcaption { margin-top: 0.4rem; font-size: 0.95rem; color: var(--ink-soft); }
-.card-sources { margin: 0; padding-left: 1.2rem; font-size: 1rem; line-height: 1.45; }
-.card-sources li { margin-bottom: 0.45rem; overflow-wrap: anywhere; }
-.card-credits { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; }
 
 .place-view .next { grid-area: next; justify-content: center; border: 0; margin: 0; padding: 0.6rem 0 0; }
 .place-view .next a { color: rgba(251, 246, 236, 0.9); text-shadow: 0 1px 10px rgba(20, 14, 9, 0.6); }

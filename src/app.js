@@ -1,5 +1,6 @@
 import { PLACES, HISTORY } from './places.js';
 import { MOTIFS_PAGE, buildMotifs } from './motifs.js';
+import { mountChat } from './chat.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
@@ -117,9 +118,7 @@ function buildPlace(place) {
     glassCard('Künye', place.facts.slice(0, 2).map(f => f[1]).join(' · '),
       el('dl', { class: 'facts' }, place.facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))), 'left'));
   const right = el('div', { class: 'cards right' },
-    files.length ? glassCard('Görseller', `${files.length} fotoğraf`, el('div', { class: 'card-photos' }, files.map(f => photo(f))), 'right') : null,
-    glassCard('Kaynaklar', `${place.sources.length} kaynak`, el('ol', { class: 'card-sources' }, place.sources.map(s => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title))),
-      files.length ? el('p', { class: 'card-credits' }, files.map(f => credits[f]).map(c => `${c.description_tr} ${c.author}, ${c.license}. `)) : null), 'right'));
+    files.length ? glassCard('Görseller', `${files.length} fotoğraf`, el('div', { class: 'card-photos' }, files.map(f => photo(f))), 'right') : null);
 
   const canvas = el('canvas', { 'aria-label': `${place.name}, üç boyutlu model`, role: 'img' });
   const status = el('p', { class: 'stage-status' }, 'Model yükleniyor');
@@ -345,6 +344,7 @@ function placeFlat(meta) {
 // ---------- boot ----------
 async function boot() {
   buildHotspots();
+  mountChat();
   credits = Object.fromEntries((await fetch('assets/photos/credits.json').then(r => r.json()).catch(() => [])).map(c => [c.file, c]));
   const setP = p => loader.style.setProperty('--p', p);
   setP(0.3);
@@ -402,8 +402,6 @@ async function boot() {
   route(true);
 }
 
-$('.credit-link').addEventListener('click', () => $('dialog.credits').showModal());
-$('dialog.credits button').addEventListener('click', () => $('dialog.credits').close());
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

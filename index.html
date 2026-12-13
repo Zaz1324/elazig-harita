@@ -10,6 +10,7 @@
 <link rel="preload" href="assets/terrain/height.bin" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/motifler.css">
+<link rel="stylesheet" href="css/chat.css">
 </head>
 <body>
 <main class="map" aria-label="Elazığ kuşbakışı harita">
@@ -24,24 +25,12 @@
 <nav class="hotspots" aria-label="Haritadaki yerler"></nav>
 
 <p class="map-help">Bir yer seçin. Sürükleyerek çevirin.</p>
-<button class="credit-link" type="button">Harita ve görsel kaynakları</button>
 
 <div class="veil" aria-hidden="true"></div>
 
 <div class="loader" role="status" aria-live="polite">
   <div>Harita hazırlanıyor<div class="bar"><i></i></div></div>
 </div>
-
-<dialog class="credits" aria-labelledby="credits-title">
-  <h2 id="credits-title">Kaynaklar</h2>
-  <ul>
-    <li>Uydu görüntüsü: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016</a>, EOX IT Services GmbH (Copernicus Sentinel 2016 verisinden değiştirilmiştir), CC BY 4.0.</li>
-    <li>Yükseklik verisi: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> (Mapzen; SRTM ve diğer kamu verileri).</li>
-    <li>Fotoğraflar: Wikimedia Commons. Her görselin sahibi ve lisansı ilgili sayfanın sonunda yazılıdır.</li>
-    <li>Yazı tipleri: EB Garamond ve Libre Caslon Display, SIL Open Font License.</li>
-  </ul>
-  <button type="button">Kapat</button>
-</dialog>
 
 <script type="module" src="js/app.js"></script>
 </body>
