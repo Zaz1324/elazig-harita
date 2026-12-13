@@ -435,3 +435,10 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
 @media (max-width: 850px) {
   .embed-view .topbar { bottom: 168px; }
 }
+
+/* Vişne page: dark stage, its own footer holds the bottom edge, so the back button goes bottom right */
+.embed-mermer.place-view.embed-view { background: #050505; }
+.embed-mermer .topbar { left: auto; right: 5vw; transform: none; bottom: max(1rem, calc(5.5svh - 1.3rem)); }
+@media (max-width: 800px) {
+  .embed-mermer .topbar { right: 50%; transform: translateX(50%); bottom: 5.5rem; }
+}

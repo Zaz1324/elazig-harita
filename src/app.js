@@ -187,7 +187,7 @@ function pageFor(place) {
 // a place that ships as its own self-contained page fills the screen; load it only on first open
 function buildEmbed(place) {
   const frame = el('iframe', { class: 'embed', title: place.name, allow: 'fullscreen' });
-  const page = el('article', { class: 'place-view embed-view', id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' }, frame, topbar(''));
+  const page = el('article', { class: `place-view embed-view embed-${place.id}`, id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' }, frame, topbar(''));
   new MutationObserver(() => {
     if (page.classList.contains('open') && !frame.src) frame.src = place.embed;
   }).observe(page, { attributes: true, attributeFilter: ['class'] });

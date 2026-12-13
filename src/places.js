@@ -196,6 +196,7 @@ export const PLACES = [
   "where": "Alacakaya - Altıoluk",
   "lon": 39.8842,
   "lat": 38.4378,
+  "embed": "assets/mermer/visne.html",
   "lede": "Guleman ofiyolit kuşağından çıkan, vişne renginde, beyaz damarlı süsleme taşı.",
   "paragraphs": [
    "Elazığ Vişne Mermeri, Alacakaya ilçesi çevresindeki ocaklardan çıkarılan, koyu kırmızı-mor renkli bir süsleme taşıdır. Taşın zemini vişne rengini andıran grimsi kırmızı-mor tonlardadır ve beyaz kalsit damarlarıyla bölünür. Ticari adı mermer olsa da tescil belgesinde kayacın yaklaşık yüzde doksanının serpantin grubu minerallerden oluştuğu ve kayacın serpantinit olarak tanımlandığı belirtilir. Ocaklar, Alacakaya'nın eski adı olan Guleman ile anılan ofiyolit kuşağında yer alır; bilinen sahalar Altıoluk çevresi ve Maden ilçesi sınırındaki Gölalan bölgesidir.",
