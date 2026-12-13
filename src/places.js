@@ -33,9 +33,7 @@ export const PLACES = [
     "İç Kale'de 2005'ten beri sürüyor"
    ]
   ],
-  "photos": [
-   "kale-01.jpg", "kale-02.jpg", "kale-03.jpg", "kale-04.jpg", "kale-05.jpg", "kale-06.jpg", "kale-07.jpg", "kale-08.jpg"
-  ],
+  "photos": [],
   "embed": "assets/harput/galeri.html",
   "sources": [
    {
@@ -139,7 +137,7 @@ export const PLACES = [
   "where": "Palu",
   "lon": 39.9289,
   "lat": 38.6935,
-  "kilim": { "base": "assets/kilim/" },
+  "kilim": { "base": "assets/kilim/", "link": "#/motifler", "linkTitle": "Kilim Motifleri", "linkSummary": "En bilinen on motif ve anlamları" },
   "lede": "Evlerde çeyiz ve günlük kullanım için dokunan halı, kilim ve cicim; bugün Palu'da yaşayan bir gelenek.",
   "paragraphs": [
    "Elazığ ve çevresinde halı, kilim ve cicim, uzun süre evlerde günlük kullanım ve çeyiz için dokunmuştur. Bu dokumaların en iyi belgelenmiş örnekleri Elazığ Arkeoloji ve Etnografya Müzesi'nin halı-kilim salonundadır. Salonda yer, duvar, sedir ve yastık halılarının yanında kilim ve cicimden yapılmış çuval ve heybeler sergilenir. Müzedeki Osmanlı dönemi eşik ve seccade halıları üzerine yapılan bir araştırma, bu halıların bir kısmının Elazığ ve yöresinde dokunduğunu, bir kısmının ise başka bölgelerden getirildiğini gösterir.",
@@ -327,69 +325,6 @@ export const HISTORY = {
   "hist-13.jpg",
   "hist-14.jpg"
  ],
- "chapters": [
-  {
-   "era": "MÖ 2. binyıl",
-   "title": "Harput'ta ilk yerleşim",
-   "paragraphs": [
-    "Elazığ'ın tarihi, bugünkü kentin yaklaşık dört kilometre kuzeydoğusunda, ovaya bakan kayalık sırt üzerindeki Harput'ta başlar. Elazığ İl Kültür ve Turizm Müdürlüğü, Harput'un ilk sakinlerinin Hurriler olduğunu ve yerleşimin günümüzden yaklaşık dört bin yıl öncesine uzandığını belirtir. Çevrede MÖ 2000 dolaylarına tarihlenen buluntular ele geçmiştir. Hurrilerden sonra bölgeye hakim olan Hititler bu çevreyi İşuva adıyla anmıştır.",
-    "Bazı araştırmacılar Harput'u Tunç Çağı'nda Hayaşa-Azzi topluluğunun kalesi Ura ile özdeşleştirir; bu görüş kesinlik kazanmamıştır. Harput adının kökeni üzerine de farklı görüşler vardır. Bir yoruma göre ad \"taş kale\" anlamına gelir; bir başka öneri ise adı Hurrice \"yol\" anlamındaki \"har\" sözcüğüne bağlar."
-   ]
-  },
-  {
-   "era": "MÖ 8. yüzyıl",
-   "title": "Urartu kalesi",
-   "paragraphs": [
-    "Harput Kalesi'nin ilk yapısı MÖ 8. yüzyılda Urartular tarafından kurulmuştur. Urartular bu bölgeyi Supani adıyla anmış, Harput krallığın en geniş sınırlarına ulaştığı dönemde Urartu topraklarına katılmıştır. Kale, Fırat havzasına ve ovadaki yollara hakim konumu nedeniyle sonraki bütün dönemlerde bölgenin savunma merkezi olarak kaldı. Bugün görülen yapı, İç Kale ile büyük bölümü yıkılmış dış surlardan oluşur; kuzeyde Meteris Kapısı, batıda Dağ Kapısı yer alır. MÖ 6. yüzyıldan itibaren bölge Pers yönetimine girdi."
-   ]
-  },
-  {
-   "era": "MÖ 1. yüzyıl - MS 11. yüzyıl",
-   "title": "Roma, Bizans ve Arap dönemleri",
-   "paragraphs": [
-    "Klasik çağda Harput ve çevresi Sophene Krallığı topraklarında yer aldı. Bazı araştırmacılar krallığın ilk başkenti Karkathiokerta'yı Harput ile ya da yakın çevresiyle özdeşleştirir. MÖ 1. yüzyıl ile MS 11. yüzyıl arasında bölge Part, Roma, Sasani, Bizans ve Abbasi yönetimleri arasında el değiştirdi. Bizans kaynaklarında yerleşim Ziata Castellum ve Kharpete adlarıyla, Arap kaynaklarında Hısn-ı Ziyad adıyla geçer. 642 ile 934 yılları arasında Arap akınlarıyla bölge Arap idaresine girdi. 934 yılında Bizans bölgede yeniden hakimiyet kurdu ve Harput bu ikinci Bizans döneminde bir askeri üs olarak geliştirildi."
-   ]
-  },
-  {
-   "era": "1085 - 1234",
-   "title": "Çubuk Bey ve Artuklular",
-   "paragraphs": [
-    "1071 Malazgirt Savaşı'ndan sonra Anadolu'ya yönelen Türk beylerinden Emir Çubuk Bey, 1085 yılında Harput'u Bizans komutanı Philaretos'tan aldı ve Büyük Selçuklu Sultanı Melikşah tarafından buranın yöneticisi olarak tanındı. 1115'te Artuklu emiri Belek (Balak) Gazi'nin Harput'u almasıyla 1234'e kadar sürecek Artuklu dönemi başladı. Belek Gazi, Haçlılarla yaptığı savaşlarda 1122'de Urfa Kontu Joscelin'i, 1123'te onu kurtarmaya gelen Kudüs Kralı II. Baudouin'i esir alarak Harput Kalesi'nde tuttu.",
-    "Sur sahibi Galeran da esirler arasındaydı. Haçlı tarihçisi Surlu Guillaume, esirlerin bir süre için kaleyi ele geçiren Ermeni müttefiklerince kurtarılmaya çalışıldığını yazar. Belek Gazi 1124'te Menbiç Kalesi kuşatması sırasında atılan bir okla öldü. Artuklu dönemindeki onarımlar kalenin özgün yapısını korumasına katkı sağladı. Artuklu Sultanı Fahrettin Karaaslan döneminde, 1156'da Harput Ulu Camii yaptırıldı. Caminin eğik minaresi bugün Harput'un en tanınmış yapılarından biridir."
-   ]
-  },
-  {
-   "era": "1234 - 1834",
-   "title": "Selçuklu, Akkoyunlu ve Osmanlı Harput'u",
-   "paragraphs": [
-    "Harput 1234'te Anadolu Selçuklu Devleti'ne katıldı. Kaynaklar, Artuklu Belek Gazi gibi Selçuklu Sultanı Alaeddin Keykubad'ın da kaleyi bir yönetim merkezi olarak kullandığını belirtir. Şehir 1243'ten sonra İlhanlı etkisine girdi. 14. yüzyılda bölge Dulkadiroğulları ile Akkoyunlular arasında sık sık el değiştirdi ve kale bu dönemde birçok kez onarıldı. Akkoyunlu yönetiminin başlangıcı kaynaklarda farklı verilir; Elazığ İl Kültür ve Turizm Müdürlüğü, Uzun Hasan'ın Harput'u ele geçirdiği 1465 yılını belirtir. Aynı yıl Uzun Hasan'ın annesi Sara Hatun tarafından Sarahatun Camii yaptırıldı.",
-    "1507'de Safevi hükümdarı Şah İsmail Harput'u ele geçirdi. Çaldıran Savaşı'nın ardından bölge Yavuz Sultan Selim döneminde Osmanlı topraklarına katıldı. Kaynaklar bu tarihi 1515 ya da 1516 olarak verir. Osmanlı döneminde Harput uzun süre Diyarbekir Eyaleti'ne bağlı bir sancak olarak yönetildi. Şehir, kale çevresindeki mahalleleri, camileri ve çarşısıyla yaşamını sürdürdü; 1559'da Ağa Camii, 1738-1739'da Kurşunlu Camii yapıldı. 1775'te Maden-i Hümayun Emaneti kurulunca sancak, bu göreve atanan paşalarca yönetilmeye başlandı. Bu emirler Harput'ta değil Keban'da oturdu ve şehri vekiller aracılığıyla yönetti."
-   ]
-  },
-  {
-   "era": "1834 - 1867",
-   "title": "Ovaya iniş ve Mamuretülaziz",
-   "paragraphs": [
-    "Mart 1834'te Diyarbekir Valiliği ve Maden-i Hümayun Eminliği'ne atanan Mehmet Reşit Paşa, Harput şehir merkezi yerine kalenin eteğindeki ovada, Ağavat Mezrası denilen yerde Çötelizadelere ait bir konağı kiralayarak oturmaya başladı. Bu konak Elazığ'ın ilk hükümet konağı oldu. Reşit Paşa Kasım 1836'da öldü; yerine atanan Hafız Mehmet Paşa da aynı konakta oturdu ve bu tercih sonraki valiler için bir gelenek haline geldi. 1838'de Mezra'da bir kışla yapıldı. Devlet daireleri ovaya indikçe Harput halkı da Mezra'ya göç etmeye başladı; 1844 dolaylarında Mezra 20-30 haneli bir yerleşimdi.",
-    "Harput 1845'te Diyarbekir'den ayrıldı ve 1846'da eyalet yapıldı. Vali Ahmet İzzet Paşa döneminde (1863-1867) göç en yüksek noktasına ulaştı ve resmi kurumların tamamı ovaya taşındı. Bundan sonra Harput bir kasaba niteliğine büründü. Yeni şehir 1 Ocak 1867'de Sultan Abdülaziz'e atfen Mamuretülaziz adını aldı. Elazığ şehir merkezindeki İzzet Paşa Camii de bu valiye aittir. 1869'da Mezra'da bir ipek fabrikası kuruldu. Mamuretülaziz 1877-1879 arasında vilayet merkezi oldu; kaynaklar kesin yılı farklı verir."
-   ]
-  },
-  {
-   "era": "1921 - 1937",
-   "title": "El-Aziz'den Elazığ'a",
-   "paragraphs": [
-    "1921'de yapılan idari düzenlemeyle Dersim ve Malatya sancakları Mamuretülaziz'den ayrıldı ve eski merkez sancak El-Aziz Vilayeti oldu. Halk arasında ad zaten \"Elaziz\" biçiminde kısalmıştı. 1925'te Şeyh Said İsyanı sırasında kent kısa bir süre isyancıların eline geçti. Kasım 1937'de Bakanlar Kurulu kararıyla ad, \"azık diyarı\" anlamında \"Elazık\" olarak değiştirildi. Aynı yılın 10 Aralık'ında alınan yeni bir kararla \"Elazığ\" yazımı kabul edildi; karar 17 Aralık 1937 tarihli Resmî Gazete'de yayımlandı. Kent, 1936-1952 arasında Dördüncü Umumi Müfettişlik'in merkezi olarak bölgesel yönetimde de önem kazandı."
-   ]
-  },
-  {
-   "era": "1974 - 2020",
-   "title": "Keban Barajı ve yakın dönem",
-   "paragraphs": [
-    "Fırat üzerinde enerji üretimi amacıyla 1965'te yapımına başlanan Keban Barajı'nın ilk dört türbini 1974'te devreye girdi; diğer dört türbin 1981'de çalışmaya başladı. Akarsu yatağından yüksekliği 210 metre olan barajın gölü, en az 212 köyü etkiledi ve 30 binden fazla kişinin yer değiştirmesine yol açtı. Boşaltılan köylerden gelen göç, kent nüfusunun artmasında etkili oldu. 1950'lerde başlayan çalışmalarla eski Harput'un korunmasına yönelik adımlar atıldı.",
-    "Bucak merkezi olarak yönetilen Harput, 3 Şubat 1981'de Elazığ belediye sınırlarına katıldı. Harput İç Kale'de 2005'te başlayan kazılar bugün de sürmektedir; kazılarda mescit, dükkan, konut, işlik ve derin bir sarnıç ortaya çıkarılmıştır. 24 Ocak 2020 akşamı, merkez üssü Sivrice yakınında olan bir deprem meydana geldi. Büyüklüğü kurumlara göre 6,5 ile 6,8 arasında ölçülen bu deprem, kırktan fazla kişinin ölümüne ve kentte geniş hasara yol açtı."
-   ]
-  }
- ],
  "sources": [
   {
    "title": "Elazığ İl Kültür ve Turizm Müdürlüğü, \"Harput\"",
@@ -426,6 +361,185 @@ export const HISTORY = {
   {
    "title": "Wikipedia, \"2020 Elazığ earthquake\" (24 Ocak 2020, 20:55 yerel saat; USGS Mw 6.7, Kandilli 6.5)",
    "url": "https://en.wikipedia.org/wiki/2020_Elazığ_earthquake"
+  },
+  {
+   "title": "Vikipedi, \"Harput Ulu Camii\"",
+   "url": "https://tr.wikipedia.org/wiki/Harput_Ulu_Camii"
+  },
+  {
+   "title": "Vikipedi, \"Harput\" (Osmanlı devri, Gezi yerleri)",
+   "url": "https://tr.wikipedia.org/wiki/Harput"
+  },
+  {
+   "title": "Vikipedi, \"Elazığ\" (Eğitim, Kültür ve sanat)",
+   "url": "https://tr.wikipedia.org/wiki/Elazığ"
+  },
+  {
+   "title": "UNESCO, \"Traditional Sohbet meetings\" (2010)",
+   "url": "https://ich.unesco.org/en/RL/traditional-sohbet-meetings-00385"
+  },
+  {
+   "title": "T.C. Kültür ve Turizm Bakanlığı YAKEGM, \"Geleneksel Sohbet Toplantıları\"",
+   "url": "https://yakegm.ktb.gov.tr/TR-345157/traditional-sohbet-meetings.html"
+  },
+  {
+   "title": "Haberler.com, \"Harput kültürü 'Kürsübaşı Geceleri'yle yaşatılıyor\"",
+   "url": "https://www.haberler.com/guncel/kursubasi-geceleri-ile-harput-musikisi-ve-halk-19797172-haberi/"
+  }
+ ],
+ "sections": [
+  {
+   "id": "antik",
+   "title": "Antik Çağ",
+   "chapters": [
+    {
+     "era": "MÖ 2. binyıl",
+     "title": "Harput'ta ilk yerleşim",
+     "photo": "hist-10.jpg",
+     "paragraphs": [
+      "Elazığ'ın tarihi, bugünkü kentin yaklaşık dört kilometre kuzeydoğusunda, ovaya bakan kayalık sırt üzerindeki Harput'ta başlar. Elazığ İl Kültür ve Turizm Müdürlüğü, Harput'un ilk sakinlerinin Hurriler olduğunu ve yerleşimin günümüzden yaklaşık dört bin yıl öncesine uzandığını belirtir. Çevrede MÖ 2000 dolaylarına tarihlenen buluntular ele geçmiştir. Hurrilerden sonra bölgeye hakim olan Hititler bu çevreyi İşuva adıyla anmıştır.",
+      "Bazı araştırmacılar Harput'u Tunç Çağı'nda Hayaşa-Azzi topluluğunun kalesi Ura ile özdeşleştirir; bu görüş kesinlik kazanmamıştır. Harput adının kökeni üzerine de farklı görüşler vardır. Bir yoruma göre ad \"taş kale\" anlamına gelir; bir başka öneri ise adı Hurrice \"yol\" anlamındaki \"har\" sözcüğüne bağlar."
+     ]
+    },
+    {
+     "era": "MÖ 8. yüzyıl",
+     "title": "Urartu kalesi",
+     "photo": "hist-07.jpg",
+     "paragraphs": [
+      "Harput Kalesi'nin ilk yapısı MÖ 8. yüzyılda Urartular tarafından kurulmuştur. Urartular bu bölgeyi Supani adıyla anmış, Harput krallığın en geniş sınırlarına ulaştığı dönemde Urartu topraklarına katılmıştır. Kale, Fırat havzasına ve ovadaki yollara hakim konumu nedeniyle sonraki bütün dönemlerde bölgenin savunma merkezi olarak kaldı. Bugün görülen yapı, İç Kale ile büyük bölümü yıkılmış dış surlardan oluşur; kuzeyde Meteris Kapısı, batıda Dağ Kapısı yer alır. MÖ 6. yüzyıldan itibaren bölge Pers yönetimine girdi."
+     ]
+    },
+    {
+     "era": "MÖ 1. yüzyıl - MS 11. yüzyıl",
+     "title": "Roma, Bizans ve Arap dönemleri",
+     "photo": "hist-03.jpg",
+     "paragraphs": [
+      "Klasik çağda Harput ve çevresi Sophene Krallığı topraklarında yer aldı. Bazı araştırmacılar krallığın ilk başkenti Karkathiokerta'yı Harput ile ya da yakın çevresiyle özdeşleştirir. MÖ 1. yüzyıl ile MS 11. yüzyıl arasında bölge Part, Roma, Sasani, Bizans ve Abbasi yönetimleri arasında el değiştirdi. Bizans kaynaklarında yerleşim Ziata Castellum ve Kharpete adlarıyla, Arap kaynaklarında Hısn-ı Ziyad adıyla geçer. 642 ile 934 yılları arasında Arap akınlarıyla bölge Arap idaresine girdi. 934 yılında Bizans bölgede yeniden hakimiyet kurdu ve Harput bu ikinci Bizans döneminde bir askeri üs olarak geliştirildi."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turk",
+   "title": "Türk-İslam Dönemi",
+   "chapters": [
+    {
+     "era": "1085 - 1234",
+     "title": "Çubuk Bey ve Artuklular",
+     "photo": "hist-04.jpg",
+     "paragraphs": [
+      "1071 Malazgirt Savaşı'ndan sonra Anadolu'ya yönelen Türk beylerinden Emir Çubuk Bey, 1085 yılında Harput'u Bizans komutanı Philaretos'tan aldı ve Büyük Selçuklu Sultanı Melikşah tarafından buranın yöneticisi olarak tanındı. 1115'te Artuklu emiri Belek (Balak) Gazi'nin Harput'u almasıyla 1234'e kadar sürecek Artuklu dönemi başladı. Belek Gazi, Haçlılarla yaptığı savaşlarda 1122'de Urfa Kontu Joscelin'i, 1123'te onu kurtarmaya gelen Kudüs Kralı II. Baudouin'i esir alarak Harput Kalesi'nde tuttu.",
+      "Sur sahibi Galeran da esirler arasındaydı. Haçlı tarihçisi Surlu Guillaume, esirlerin bir süre için kaleyi ele geçiren Ermeni müttefiklerince kurtarılmaya çalışıldığını yazar. Belek Gazi 1124'te Menbiç Kalesi kuşatması sırasında atılan bir okla öldü. Artuklu dönemindeki onarımlar kalenin özgün yapısını korumasına katkı sağladı. Artuklu Sultanı Fahrettin Karaaslan döneminde, 1156'da Harput Ulu Camii yaptırıldı. Caminin eğik minaresi bugün Harput'un en tanınmış yapılarından biridir."
+     ]
+    },
+    {
+     "era": "1234 - 1507",
+     "title": "Selçuklular, İlhanlılar ve Akkoyunlular",
+     "photo": "hist-05.jpg",
+     "paragraphs": [
+      "Harput 1234'te Anadolu Selçuklu Devleti'ne katıldı. Kaynaklar, Artuklu Belek Gazi gibi Selçuklu Sultanı Alaeddin Keykubad'ın da kaleyi bir yönetim merkezi olarak kullandığını belirtir. Şehir 1243'ten sonra İlhanlı etkisine girdi. 14. yüzyılda bölge Dulkadiroğulları ile Akkoyunlular arasında sık sık el değiştirdi ve kale bu dönemde birçok kez onarıldı. Akkoyunlu yönetiminin başlangıcı kaynaklarda farklı verilir; Elazığ İl Kültür ve Turizm Müdürlüğü, Uzun Hasan'ın Harput'u ele geçirdiği 1465 yılını belirtir. Aynı yıl Uzun Hasan'ın annesi Sara Hatun tarafından Sarahatun Camii yaptırıldı."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osmanli",
+   "title": "Osmanlı Harput'u",
+   "chapters": [
+    {
+     "era": "1507 - 1834",
+     "title": "Sancak merkezi Harput",
+     "photo": "hist-09.jpg",
+     "paragraphs": [
+      "1507'de Safevi hükümdarı Şah İsmail Harput'u ele geçirdi. 23 Ağustos 1514'teki Çaldıran Savaşı'nın ardından Yavuz Sultan Selim'in ordusu doğuya yöneldi; Osmanlı kuvvetleri 26 Mart 1516'da Harput Kalesi'ni kuşattı ve kale Osmanlı yönetimine girdi. Bazı kaynaklar bu tarihi 1515 olarak verir. Osmanlı döneminde Harput uzun süre Diyarbekir Eyaleti'ne bağlı bir sancak olarak yönetildi. Şehir, kale çevresindeki mahalleleri, camileri ve çarşısıyla yaşamını sürdürdü; 1559'da Ağa Camii, 1738-1739'da Kurşunlu Camii yapıldı. 1775'te Maden-i Hümayun Emaneti kurulunca sancak, bu göreve atanan paşalarca yönetilmeye başlandı. Bu emirler Harput'ta değil Keban'da oturdu ve şehri vekiller aracılığıyla yönetti."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mezra",
+   "title": "Mezra'dan Elazığ'a",
+   "chapters": [
+    {
+     "era": "1834 - 1846",
+     "title": "Ovaya iniş",
+     "photo": "hist-08.jpg",
+     "paragraphs": [
+      "Mart 1834'te Diyarbekir Valiliği ve Maden-i Hümayun Eminliği'ne atanan Mehmet Reşit Paşa, Harput şehir merkezi yerine kalenin eteğindeki ovada, Ağavat Mezrası denilen yerde Çötelizadelere ait bir konağı kiralayarak oturmaya başladı. Bu konak Elazığ'ın ilk hükümet konağı oldu. Reşit Paşa Kasım 1836'da öldü; yerine atanan Hafız Mehmet Paşa da aynı konakta oturdu ve bu tercih sonraki valiler için bir gelenek haline geldi. 1838'de Mezra'da bir kışla yapıldı. Devlet daireleri ovaya indikçe Harput halkı da Mezra'ya göç etmeye başladı; 1844 dolaylarında Mezra 20-30 haneli bir yerleşimdi."
+     ]
+    },
+    {
+     "era": "1846 - 1879",
+     "title": "Mamuretülaziz",
+     "photo": "hist-11.jpg",
+     "paragraphs": [
+      "Harput 1845'te Diyarbekir'den ayrıldı ve 1846'da eyalet yapıldı. Vali Ahmet İzzet Paşa döneminde (1863-1867) göç en yüksek noktasına ulaştı ve resmi kurumların tamamı ovaya taşındı. Bundan sonra Harput bir kasaba niteliğine büründü. Yeni şehir 1 Ocak 1867'de Sultan Abdülaziz'e atfen Mamuretülaziz adını aldı. Elazığ şehir merkezindeki İzzet Paşa Camii de bu valiye aittir. 1869'da Mezra'da bir ipek fabrikası kuruldu. Mamuretülaziz 1877-1879 arasında vilayet merkezi oldu; kaynaklar kesin yılı farklı verir."
+     ]
+    },
+    {
+     "era": "1921 - 1937",
+     "title": "El-Aziz'den Elazığ'a",
+     "photo": "hist-13.jpg",
+     "paragraphs": [
+      "1921'de yapılan idari düzenlemeyle Dersim ve Malatya sancakları Mamuretülaziz'den ayrıldı ve eski merkez sancak El-Aziz Vilayeti oldu. Halk arasında ad zaten \"Elaziz\" biçiminde kısalmıştı. 1925'te Şeyh Said İsyanı sırasında kent kısa bir süre isyancıların eline geçti. Kasım 1937'de Bakanlar Kurulu kararıyla ad, \"azık diyarı\" anlamında \"Elazık\" olarak değiştirildi. Aynı yılın 10 Aralık'ında alınan yeni bir kararla \"Elazığ\" yazımı kabul edildi; karar 17 Aralık 1937 tarihli Resmî Gazete'de yayımlandı. Kent, 1936-1952 arasında Dördüncü Umumi Müfettişlik'in merkezi olarak bölgesel yönetimde de önem kazandı."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cumhuriyet",
+   "title": "Cumhuriyet ve Yakın Dönem",
+   "chapters": [
+    {
+     "era": "1965 - 1981",
+     "title": "Keban Barajı",
+     "photo": "hist-14.jpg",
+     "paragraphs": [
+      "Fırat üzerinde enerji üretimi amacıyla 1965'te yapımına başlanan Keban Barajı'nın ilk dört türbini 1974'te devreye girdi; diğer dört türbin 1981'de çalışmaya başladı. Akarsu yatağından yüksekliği 210 metre olan barajın gölü, en az 212 köyü etkiledi ve 30 binden fazla kişinin yer değiştirmesine yol açtı. Boşaltılan köylerden gelen göç, kent nüfusunun artmasında etkili oldu. 1950'lerde başlayan çalışmalarla eski Harput'un korunmasına yönelik adımlar atıldı."
+     ]
+    },
+    {
+     "era": "1967 - 1982",
+     "title": "Bir üniversite kenti",
+     "photo": "hist-02.jpg",
+     "paragraphs": [
+      "Elazığ'da yükseköğretim 1967'de açılan Yüksek Teknik Okul ile başladı. Okul 1969'da Elazığ Devlet Mühendislik ve Mimarlık Akademisi'ne dönüştü; Ankara Üniversitesi'ne bağlı Veteriner Fakültesi de 1970'te öğretime başladı. 11 Nisan 1975'te kentteki yükseköğretim kurumları Fırat Üniversitesi adıyla tek çatı altında toplandı. Akademi mühendislik fakültesine dönüştürüldü ve 1982'de kurulan tıp fakültesiyle birlikte üniversiteye bağlandı.",
+      "Üniversite, Harput ve Elazığ tarihi üzerine yapılan çalışmaların da merkezi oldu; kent tarihine dair pek çok araştırma Fırat Üniversitesi Sosyal Bilimler Dergisi ve Harput Araştırmaları Dergisi gibi yayınlarında yer aldı."
+     ]
+    },
+    {
+     "era": "1981 - 2020",
+     "title": "Harput'un korunması ve 2020 depremi",
+     "photo": "hist-01.jpg",
+     "paragraphs": [
+      "Bucak merkezi olarak yönetilen Harput, 3 Şubat 1981'de Elazığ belediye sınırlarına katıldı. Harput İç Kale'de 2005'te başlayan kazılar bugün de sürmektedir; kazılarda mescit, dükkan, konut, işlik ve derin bir sarnıç ortaya çıkarılmıştır. 24 Ocak 2020 akşamı, merkez üssü Sivrice yakınında olan bir deprem meydana geldi. Büyüklüğü kurumlara göre 6,5 ile 6,8 arasında ölçülen bu deprem, kırktan fazla kişinin ölümüne ve kentte geniş hasara yol açtı."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kultur",
+   "title": "Kültür ve Mimari",
+   "chapters": [
+    {
+     "era": "12. - 18. yüzyıl",
+     "title": "Harput'un yapıları",
+     "photo": "hist-06.jpg",
+     "paragraphs": [
+      "Vilayet merkezinin ovaya taşınmasından sonra Harput'taki pek çok yapı zamanla harap oldu; bugün ayakta kalanların çoğu kale, cami, türbe ve hamamlardır. En eskisi, Artuklu hükümdarı Fahrettin Karaaslan'ın 1156-1157 yıllarında yaptırdığı Harput Ulu Camii'dir. Anadolu'nun en eski camilerinden biri sayılan yapının minaresi hafifçe eğiktir; bu yüzden halk arasında \"Eğri Minareli Cami\" olarak da anılır.",
+      "Ulu Cami'nin yanı sıra Alacalı Camii (1203), Akkoyunlu döneminden Sarahatun Camii (1465) ve Kurşunlu Camii (18. yüzyıl) Harput'un başlıca camileridir. Arap Baba (1280) ve Fatih Ahmet Baba (1313) türbeleri, Meteris Mezarlığı'ndaki evliya türbeleriyle birlikte kentin inanç mirasını oluşturur. Kalenin dışındaki kale hamamı, Hoca Hasan Hamamı, Meryem Ana Kilisesi ve Buzluk Mağarası da Harput'un bugün gezilen yerleri arasındadır."
+     ]
+    },
+    {
+     "era": "Yaşayan miras",
+     "title": "Kürsübaşı ve Harput musikisi",
+     "photo": null,
+     "paragraphs": [
+      "Elazığ'ın kültürü köklerini Harput'tan alır. Kürsübaşı meclislerinde sohbet edilir, Harput musikisi ve halk oyunları icra edilir; geleneksel müzisyenler usta-çırak ilişkisi içinde bu meclislerde yetişir. Türkiye'nin farklı yörelerindeki benzer geleneklerle birlikte \"Geleneksel Sohbet Toplantıları\" adıyla 2010'da UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsili Listesi'ne alınan bu gelenek, Elazığ'da kürsübaşı sohbeti olarak bilinir.",
+      "Bugün Elazığ Belediyesi kürsübaşı gecelerini düzenli olarak sürdürür ve Harput Musiki Müzesi'nde haftalık kürsübaşı programları yapılır. Yöreye özgü Çayda Çıra oyunu da kentin tanınan halk oyunlarındandır. Uluslararası Hazar Şiir Akşamları ve 2008'den beri düzenlenen Çayda Çıra Film Festivali, kentin süregelen sanat etkinlikleri arasında yer alır."
+     ]
+    }
+   ]
   }
  ]
 };
