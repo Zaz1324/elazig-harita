@@ -24,4 +24,7 @@ One authored moment: the descent through cloud (about 2.6 s, exponential ease-ou
 - assets/terrain/height.bin: AWS Terrain Tiles (Mapzen; SRTM and other public DEMs).
 - assets/photos/*: Wikimedia Commons, see assets/photos/credits.json.
 - assets/models/cini-badem.glb: user supplied (~/Badem/Cini-web.zip), çini bowl with baked pour animation.
+- assets/backdrops/kadin-tezgah.jpg: AI generated (Higgsfield soul_location), representative loom room, no people; not documentary.
+- assets/kilim/floor.jpg, wall.jpg: AI generated seamless textures (Higgsfield gpt_image_2_6). kilim.webp, wool.webp, fiber.webp and the cloth solver: user supplied (~/Belgeler/Kilim); fiber.webp from Poly Haven Dirty Carpet.
+- assets/harput/galeri.html, assets/mermer/visne.html: user supplied pages; the Vişne stone is drawn locally by src/stone.js instead of Sketchfab (model credit in assets/mermer/KAYNAK.txt).
 - assets/backdrops/badem-sekerci.jpg: generated with Higgsfield Soul Location (2026-12-13), labelled on the page as a representative AI image.

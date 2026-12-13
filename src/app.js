@@ -148,6 +148,27 @@ function buildPlace(place) {
     fitTable();
   }
 
+  if (place.kilim) {
+    const room = el('canvas', { class: 'kilim', 'aria-label': 'Taş zemin üzerinde kilim, sürükleyerek katlanabilir' });
+    const btn = (label, id) => el('button', { type: 'button', 'data-k': id }, label);
+    const ui = { fold: btn('Katla', 'fold'), move: btn('Taşı', 'move'), reset: btn('Sıfırla', 'reset'), hint: el('p', { class: 'kilim-hint' }) };
+    page.classList.add('has-kilim');
+    page.prepend(room);
+    page.append(el('div', { class: 'kilim-tools' }, el('div', { class: 'kilim-modes' }, ui.fold, ui.move, ui.reset), ui.hint));
+    // placeholder card; its target page comes later
+    const link = el('a', { class: 'glass right link-card', href: place.kilim.link || '#' },
+      el('span', { class: 'card-title' }, place.kilim.linkTitle || 'Devamı'), el('span', { class: 'card-summary' }, place.kilim.linkSummary || 'Yakında eklenecek'),
+      el('span', { class: 'card-toggle', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' }));
+    if (!place.kilim.link) {
+      link.setAttribute('aria-disabled', 'true');
+      link.addEventListener('click', e => e.preventDefault());
+    }
+    right.append(link);
+    stage.hidden = true;
+    import('./kilim.js').then(m => m.mountKilim(room, page, place.kilim.base, ui)).catch(console.error);
+    return page;
+  }
+
   if (place.pour) {
     const pourCanvas = el('canvas', { class: 'pour', 'aria-hidden': 'true' });
     page.prepend(pourCanvas);
@@ -197,7 +218,7 @@ function buildEmbed(place) {
 function showPlace(place) {
   // the history page covers the map; model views sit on the live terrain
   // the history page and pages with their own backdrop hide the map, so stop drawing it
-  const covered = place.id === 'tarihce' || !!place.backdrop || !!place.embed;
+  const covered = place.id === 'tarihce' || !!place.backdrop || !!place.embed || !!place.kilim;
   map?.pause(covered);
   map?.orbit(!covered && !reduced);
   map?.lowRes(!covered);

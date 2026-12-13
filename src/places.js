@@ -139,6 +139,7 @@ export const PLACES = [
   "where": "Palu",
   "lon": 39.9289,
   "lat": 38.6935,
+  "kilim": { "base": "assets/kilim/" },
   "lede": "Evlerde çeyiz ve günlük kullanım için dokunan halı, kilim ve cicim; bugün Palu'da yaşayan bir gelenek.",
   "paragraphs": [
    "Elazığ ve çevresinde halı, kilim ve cicim, uzun süre evlerde günlük kullanım ve çeyiz için dokunmuştur. Bu dokumaların en iyi belgelenmiş örnekleri Elazığ Arkeoloji ve Etnografya Müzesi'nin halı-kilim salonundadır. Salonda yer, duvar, sedir ve yastık halılarının yanında kilim ve cicimden yapılmış çuval ve heybeler sergilenir. Müzedeki Osmanlı dönemi eşik ve seccade halıları üzerine yapılan bir araştırma, bu halıların bir kısmının Elazığ ve yöresinde dokunduğunu, bir kısmının ise başka bölgelerden getirildiğini gösterir.",
@@ -249,6 +250,59 @@ export const PLACES = [
    {
     "title": "DHA, \"Elazığ'da işlenerek katma değer kazandırılan mermer...\" (firma yetkilisi: 1984)",
     "url": "https://www.dha.com.tr/yerel-haberler/elazig/alacakaya/elazigda-islenerek-katma-deger-kazandirilan-me-2815045"
+   }
+  ]
+ },
+ {
+  "id": "kadin",
+  "name": "Kadınların Önemi",
+  "label": "Kadınların Önemi",
+  "where": "Hazar Gölü ile Keban Baraj Gölü arası",
+  "lon": 39.535,
+  "lat": 38.568,
+  "backdrop": { "src": "assets/backdrops/kadin-tezgah.jpg", "width": 2048, "height": 1152 },
+  "lede": "Tezgâhta, çeyizde, kooperatifte: Elazığ'ın el sanatlarını ve yerel üretimini kuşaktan kuşağa taşıyan kadın emeği.",
+  "paragraphs": [
+   "Elazığ ve çevresinde halı, kilim ve cicim uzun süre evlerde, günlük kullanım ve çeyiz için dokundu. Osmanlı döneminde Palu'da evlerde yapılan en önemli işlerden biri halı ve kumaş dokumacılığıydı; hemen her köy evinde çulha adı verilen bir dokuma tezgâhı bulunurdu. Kovancılar'daki Beritan aşiretinin kadınları da kilim ve halılarını yaylak ve kışlak hayatına uygun biçimde dokudu.",
+   "Bu dokumalar yalnızca ev eşyası değildir. Palu halıları üzerine yapılan bir araştırma, onları motif, anlam ve renkleriyle dokundukları yerin çevresel koşullarını, dokuyucunun değer yargılarını, sanat anlayışını, kültürel ve ekonomik koşullarını yansıtan birer belge olarak niteler.",
+   "Gelenek bugün de kadınların elinde sürüyor. Palu Kadınlar Derneği'nde Halk Eğitim Merkezi kapsamında açılan kurslarda unutulmaya yüz tutmuş Palu halıları yeniden dokunuyor ve yöreye özgü motifler halılara yeniden işleniyor. Bu kurslarda kadınlar hem gelir elde ediyor hem de sosyalleşme imkânı buluyor; kursiyerler ürünlerini satarak kursun ihtiyaçlarını karşılıyor.",
+   "Kadın emeği dokumayla sınırlı değil. Ağın'da 22 kadının bir araya gelerek kurduğu kadın kooperatifi, yöresel leblebiyi ekonomik bir değere dönüştürdü; atölyede günde 500, yoğun dönemlerde 700 kiloya kadar leblebi üretiliyor ve ürün Türkiye'nin dört bir yanına gönderiliyor."
+  ],
+  "facts": [
+   [
+    "Dokuma",
+    "Halı, kilim, cicim; evde ve çeyiz için"
+   ],
+   [
+    "Tezgâh",
+    "Palu'da çulha adı verilen tezgâh"
+   ],
+   [
+    "Bugün",
+    "Palu Kadınlar Derneği halı kursları"
+   ],
+   [
+    "Kooperatif",
+    "Ağın Kadın Kooperatifi, 22 kurucu, leblebi"
+   ]
+  ],
+  "photos": [],
+  "sources": [
+   {
+    "title": "Elif Aksoy, \"Palu Kadınlar Derneğinde Dokunan Halılar\", Uluslararası Palu Sempozyumu Bildiriler Kitabı, Cilt 2, Fırat Üniversitesi Harput Uygulama ve Araştırma Merkezi, 2018",
+    "url": "https://harputmer.firat.edu.tr/subdomain_files/harput.m.firat.edu.tr/files/shares/Sempozyum/Uluslararas%C4%B1%20Palu%20Sempozyumu2018/Cilt2/18.%20Elif%20Aksoy.pdf"
+   },
+   {
+    "title": "Elif Aksoy, \"Beritan Aşireti Halı ve Kilimleri\", Sanat Tarihi Dergisi, Haziran 2016, s. 27-46",
+    "url": "https://dergipark.org.tr/tr/download/article-file/227599"
+   },
+   {
+    "title": "İsmail Aytaç, \"Elazığ Müzesindeki Osmanlı Dönemi Eşik ve Seccade Halıları\", Arış IX, 2013",
+    "url": "https://dergipark.org.tr/tr/download/article-file/661181"
+   },
+   {
+    "title": "Haberler.com, \"Ağın Kadın Kooperatifi, 700 Kilogram Leblebi Üreterek Başarı Elde Etti\", 2025",
+    "url": "https://www.haberler.com/yerel/agin-kadin-kooperatifi-700-kilogram-leblebi-ureterek-basari-elde-etti-19268176-haberi/"
    }
   ]
  }
