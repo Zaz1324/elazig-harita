@@ -135,6 +135,7 @@ function buildPlace(place) {
 
   // keep the model standing on the table painted in the backdrop
   if (bd?.table) {
+    page.classList.add('has-table');
     const t = bd.table;
     page.style.setProperty('--tx', `${t.x * 100}%`);
     page.style.setProperty('--ty', `${t.y * 100}%`);
@@ -164,7 +165,12 @@ function buildPlace(place) {
   fetch(src, { method: 'HEAD' }).then(r => {
     if (!r.ok) throw new Error('no model');
     return import('./model.js').then(m => m.mountModel(canvas, src, page, place.model || {}));
-  }).then(() => status.remove()).catch(() => { status.textContent = '3B model yakında eklenecek'; stage.classList.add('empty'); });
+  }).then(() => status.remove()).catch(() => {
+    // a photo backdrop stands on its own until the model arrives
+    if (bd) status.remove();
+    else status.textContent = '3B model yakında eklenecek';
+    stage.classList.add('empty');
+  });
   return page;
 }
 

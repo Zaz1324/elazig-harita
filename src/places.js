@@ -34,10 +34,9 @@ export const PLACES = [
    ]
   ],
   "photos": [
-   "harput-01.jpg",
-   "harput-02.jpg",
-   "harput-03.jpg"
+   "kale-01.jpg", "kale-02.jpg", "kale-03.jpg", "kale-04.jpg", "kale-05.jpg", "kale-06.jpg", "kale-07.jpg", "kale-08.jpg"
   ],
+  "backdrop": { "src": "assets/photos/kale-01.jpg", "note": "Fotoğraf: Aydınlık. Bu sayfadaki fotoğrafların telif hakları kaynaklarına aittir." },
   "sources": [
    {
     "title": "Elazığ İl Kültür ve Turizm Müdürlüğü, \"Harput\"",

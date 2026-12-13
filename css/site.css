@@ -399,18 +399,18 @@ dialog.credits li { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
 .has-backdrop .card-summary { text-shadow: 0 1px 8px rgba(20, 14, 9, 0.5); }
 
 /* model sits on the table in the backdrop; the image is anchored on the same point, so it holds at every size */
-.has-backdrop .stage {
+.has-table .stage {
   position: fixed; z-index: 0; pointer-events: none;
   left: var(--tx); top: var(--ty);
   width: calc(var(--tw) * 1.1); height: calc(var(--tw) * 0.8);
   transform: translate(-50%, -80%);
 }
-.has-backdrop .stage canvas { pointer-events: auto; }
-.has-backdrop .stage::after { /* soft contact shadow on the tabletop */
+.has-table .stage canvas { pointer-events: auto; }
+.has-table .stage::after { /* soft contact shadow on the tabletop */
   content: ""; position: absolute; left: 22%; right: 22%; bottom: 6%; height: 12%; z-index: -1;
   background: radial-gradient(closest-side, rgba(20, 14, 9, 0.45), transparent);
 }
-.has-backdrop .stage .stage-status { top: 60%; }
+.has-table .stage .stage-status { top: 60%; }
 
 @media (max-width: 960px) {
   .has-backdrop.place-view { grid-template-rows: auto auto 62vh auto auto auto; }
