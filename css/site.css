@@ -426,3 +426,5 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1p
 }
 .has-kilim .place-title, .has-kilim .cards, .has-kilim .next { position: relative; z-index: 1; }
 .has-kilim canvas.kilim { pointer-events: auto; }
+.embed-kadin.place-view.embed-view { background: #f6e2e4; }
+.embed-kadin.place-view .topbar { bottom: 1.4rem; }

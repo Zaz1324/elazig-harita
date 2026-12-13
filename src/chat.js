@@ -106,19 +106,21 @@ const PAGES = {
     ],
   },
   kadin: {
-    title: 'Kadınların Önemi',
+    title: 'Elazığ\'ın Kadınları',
     qa: [
-      ['Kadınlar ne dokudu?', 'Halı, kilim ve cicim uzun süre evlerde, günlük kullanım ve çeyiz için dokundu.'],
-      ['Çulha nedir?', 'Osmanlı döneminde Palu\'da hemen her köy evinde bulunan dokuma tezgâhına verilen addır.'],
-      ['Palu evlerinde dokumanın yeri neydi?', 'Osmanlı döneminde Palu\'da evlerde yapılan en önemli işlerden biri halı ve kumaş dokumacılığıydı.'],
-      ['Beritan kadınları nasıl dokurdu?', 'Kovancılar\'daki Beritan aşiretinin kadınları kilim ve halılarını yaylak ve kışlak hayatına uygun biçimde dokudu.'],
-      ['Dokumalar neyi anlatır?', 'Palu halıları, motif ve renkleriyle dokuyucunun değer yargılarını, sanat anlayışını, kültürel ve ekonomik koşullarını yansıtan belgeler olarak görülür.'],
-      ['Gelenek bugün sürüyor mu?', 'Evet. Palu Kadınlar Derneği\'ndeki kurslarda unutulmaya yüz tutmuş Palu halıları yeniden dokunuyor.'],
-      ['Kurslar kadınlara ne kazandırıyor?', 'Kadınlar hem gelir elde ediyor hem de sosyalleşiyor; kursiyerler ürünlerini satarak kursun ihtiyaçlarını karşılıyor.'],
-      ['Ağın Kadın Kooperatifi ne yapıyor?', '22 kadının kurduğu kooperatif yöresel leblebiyi ekonomik değere dönüştürdü.'],
-      ['Kooperatif ne kadar üretiyor?', 'Atölyede günde 500, yoğun dönemlerde 700 kiloya kadar leblebi üretiliyor ve Türkiye\'nin dört bir yanına gönderiliyor.'],
+      ['Elazığlı kadınlar ne yapıyor?', 'Dokuma tezgâhlarında bir geleneği yaşatıyor, el emeğiyle gelir kazanıyor ve aynı masanın etrafında dayanışmayı büyütüyorlar.'],
+      ['Dokuma nerede öğretiliyor?', 'Elazığ El Sanatları Merkezi\'nde. Kadınlar ipliği boyamaktan son düğümü atmaya kadar dokumanın her aşamasını öğreniyor.'],
+      ['Halının ilk dersi nedir?', 'İpliği boyamak. Kadınlar ilk düğümden önce dokuma araçlarını kullanmayı ve iplikleri ahşap tezgâha hazırlamayı öğreniyor.'],
+      ['Funda Sarıkaya kimdir?', 'Elazığ El Sanatları Merkezi\'nde usta öğretici. Dokuma bilgisini gelecek kuşaklara aktarmak istiyor.'],
+      ['Kursiyer usta olabilir mi?', 'Evet. Kursu tamamlayan kadınlar halk eğitimi merkezlerinde ders verebiliyor ya da kendi atölyelerini açabiliyor.'],
+      ['"Birlikte Üretip Birlikte Kazanıyoruz" nedir?', 'Yaklaşık iki bin kadının el sanatları eğitimi aldığı bir proje.'],
+      ['Kadınlar ürünlerini nasıl satıyor?', 'Evde ya da dernekte yaptıkları çanta, takı ve makrome işlerini Kırmızı Montlular Derneği aracılığıyla satıp kendi gelirlerini elde ediyorlar.'],
+      ['KADEM kurslarında ne yapıldı?', 'Gönüllü eğitmen Fethiye Yurten\'in de destek verdiği kurslarda kadınlar örgüden seramiğe farklı alanlarda çalıştı.'],
+      ['Sergi gelirleri nereye gitti?', 'Kadınlar ürünlerini sergilerde sattı; gelir yardım kuruluşları aracılığıyla Gazze halkına ulaştırıldı.'],
+      ['Badem Şekeri Atışı nasıl oynanır?', 'Şekeri sola ve aşağı çekip bırak. Klavyede yukarı ve aşağı oklarla açıyı, sağ ve sol oklarla gücü ayarla, boşlukla at.'],
     ],
   },
+
 };
 
 const pageId = () => (location.hash.match(/^#\/([\w-]+)/) || [])[1] || '';

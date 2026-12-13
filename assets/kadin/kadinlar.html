@@ -1,0 +1,95 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elazığ’ın Kadınları</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050404;color:#fff2e9;font:18px Arial,sans-serif}main{display:grid;grid-template-columns:56% 44%;min-height:100svh;align-items:center;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}main:active{cursor:grabbing}section{padding:16vh 3vw 10vh 6vw;z-index:1}small{color:#ee9e98;font:bold 14px monospace;letter-spacing:3px;white-space:pre}h1{font:bold clamp(42px,5.05vw,110px)/1.08 Georgia;letter-spacing:-.058em;margin:31px 0 27px}p{font:clamp(18px,1.48vw,28px)/1.72 Arial;color:#d4c7c4;margin:0;max-width:31em}figure{margin:0;position:relative;align-self:stretch}img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:52% 42%;filter:brightness(.86) sepia(.15)}figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050404,transparent 28%),linear-gradient(0deg,#05040488,transparent 27%)}nav{display:flex;gap:12px;margin-top:32px}button{background:none;border:none;width:min(16vw,72px);height:44px;padding:0;cursor:pointer}button:after{display:block;content:'';height:3px;background:#574344}button:hover:after,button[aria-current=true]:after{background:#ffa8a1}button:focus-visible{outline:1px solid salmon}
+@media(max-width:820px){main{display:flex;flex-direction:column-reverse;justify-content:flex-end}figure{height:38svh}figure:after{background:linear-gradient(0deg,#050404,transparent 48%,#05040477)}section{width:100%;padding:12px 6vw 30px;display:flex;flex-direction:column}nav{margin:16px 0 0}h1{font-size:9vw;margin:20px 0}p{font-size:17px;line-height:1.55}}
+
+main{grid-template-columns:46% 54%}figure{align-self:center;width:100%;height:auto;padding:3vw 4vw 3vw 0}figure:after{display:none}figure img{position:static;display:block;aspect-ratio:3/2;height:auto;object-fit:contain;filter:none;border-radius:10px}figcaption{display:flex;justify-content:space-between;font:15px Arial;color:#decfc9;margin:15px 0}figcaption span{color:#ffa8a1}#gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#gallery button{width:100%;height:auto;aspect-ratio:1.2;background:center/cover;border-radius:4px;opacity:.65}#gallery button:after{display:none}#gallery button:is(:hover,[aria-pressed=true]){opacity:1;outline:2px solid #ffa8a1}
+@media(max-width:820px){figure{padding:18px 6vw 0;max-width:600px}figcaption{font-size:14px;margin:10px 0}#gallery button{min-height:36px}#gallery{gap:4px}}
+
+.pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pager small{margin-right:auto}.pager button{width:auto;min-height:44px;border:1px solid #bc8985;border-radius:26px;padding:0 17px;color:#ffe5dd;font:bold 15px Arial}.pager button:after{display:none}.pager button:hover{background:#ffa8a1;color:#250e16}
+@media(min-width:821px){main section{padding-block:4vh}main h1{font-size:min(4.8vw,8vh);margin:3vh 0}main p{font-size:clamp(17px,min(1.48vw,2.55vh),26px);line-height:1.55}nav{margin-top:2vh}main figure{padding-block:2vh}}
+@media(max-width:420px){.pager button{padding:0 10px;font-size:14px}.pager small{letter-spacing:1px}}
+
+#top{background-color:#f6e2e4;color:#302536;transition:background-color .55s ease-in-out}
+#top p,#top figcaption{color:#443c49}
+#top small,#top figcaption span{color:#79334c}
+#top .pager button,#top .play{color:#62243f;border-color:#89495e;background:transparent}
+#top .pager button:hover,#top .play:hover{background:#702e49;color:white}
+#top nav button:after{background:#52354542}
+#top nav button:is(:hover,[aria-current=true]):after{background:#853755}
+#top #gallery button:is(:hover,[aria-pressed=true]),#top :focus-visible{outline:2px solid #79334c;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#top{transition:none}}
+</style><main id="top" aria-label="Elazığ’ın Kadınları" aria-roledescription="Slayt gösterisi"><section><div aria-live="polite" aria-atomic="true"><div class="pager"><small></small><button id="prev">Önceki</button><button id="forward">Sonraki</button></div><h1></h1><p></p></div><nav aria-label="Hikâye seçimi"><button aria-label="Elazığ’ın Kadınları" title="Elazığ’ın Kadınları"></button><button aria-label="Tezgâhta bir gelenek" title="Tezgâhta bir gelenek"></button><button aria-label="Birlikte kazanmak" title="Birlikte kazanmak"></button><button aria-label="Dayanışma sofrası" title="Dayanışma sofrası"></button><button aria-label="İlk düğümden önce" title="İlk düğümden önce"></button><button aria-label="Kursiyerden ustaya" title="Kursiyerden ustaya"></button></nav><a class="play" href="#oyun">Oyuna geç</a></section><figure><img draggable="false"><figcaption>AWS Fırat etkinliğinden kareler <span></span></figcaption><div id="gallery"></div></figure></main>
+<script>
+const data=[{"title":"Elazığ’ın Kadınları","p":"Elazığlı kadınlar dokuma tezgâhlarında bir geleneği yaşatıyor, el emeğiyle gelir kazanıyor ve aynı masanın etrafında dayanışmayı büyütüyor."},{"title":"Tezgâhta bir gelenek","p":"Elazığ El Sanatları Merkezi’nde kadınlar ipliği boyamaktan son düğümü atmaya kadar dokumanın her aşamasını öğreniyor. Usta öğretici Funda Sarıkaya’nın gelecek kuşaklara aktarmak istediği bu bilgi, kursiyerlerin dokuduğu halı ve kilimlerde yaşamaya devam ediyor."},{"title":"Birlikte kazanmak","p":"“Birlikte Üretip Birlikte Kazanıyoruz” projesinde yaklaşık iki bin kadın el sanatları eğitimi aldı. Kadınlar evde ya da dernekte yaptıkları çantaları, takıları ve makrome işlerini Kırmızı Montlular Derneği aracılığıyla satarak kendi gelirlerini elde etti."},{"title":"Dayanışma sofrası","p":"Elazığ’da gönüllü eğitmen Fethiye Yurten’in de destek verdiği KADEM kurslarında kadınlar örgüden seramiğe farklı alanlarda çalıştı. Hazırladıkları ürünleri sergilerde sattılar ve geliri yardım kuruluşları aracılığıyla Gazze halkına ulaştırdılar."},{"title":"İlk düğümden önce","p":"Elazığ El Sanatları Merkezi’nde bir halının ilk dersi ipliği boyamakla başlıyor. Kadınlar, ahşap tezgâhta ilk düğümü atmadan önce dokuma araçlarını kullanmayı ve iplikleri tezgâha hazırlamayı öğreniyor."},{"title":"Kursiyerden ustaya","p":"Bugün tezgâhın başında ders alan bir kadın, yarın aynı tekniği başkasına öğretebilir. Usta öğretici Funda Sarıkaya, kursu tamamlayan kadınların halk eğitimi merkezlerinde ders verebildiğini ya da kendi atölyelerini açabildiğini anlatıyor."}], find=s=>document.querySelector(s), buttons=[...document.querySelectorAll('nav button')], main=find('main')
+let index=0,start=null,sum=0,last=0
+
+const ids=[0,1,5,6,7,8];const captions=["AWS Fırat çerçevesinde altı kadın","Sınıfta sohbet eden üç kadın","AWS Fırat Üniversitesi afişinin önünde beş kadın","Sınıfta birlikte fotoğraf çektiren üç kadın","Kameraya karton bardak uzatan bir kadın","AWS Fırat çerçevesinde bir katılımcı"]
+const thumbs=captions.map((alt,i)=>{
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',alt)
+ b.style.backgroundImage='url(firat-'+ids[i]+'.jpg)'
+ b.onclick=()=>photo(i)
+ find('#gallery').append(b)
+ return b
+})
+function photo(i){
+ find('figure img').src='firat-'+ids[i]+'.jpg'
+ find('figure img').alt=captions[i]
+ find('figcaption span').textContent=(i+1)+' / '+captions.length
+ thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+function show(n){
+ index=(n+data.length)%data.length
+ const slide=data[index];main.style.backgroundColor=['#f6e2e4','#e2eee1','#e1ebf7','#eee4f7','#f9e6d3','#dcefeb'][index]
+ find('small').textContent='0'+(index+1)+'  /  '+String(data.length).padStart(2,'0')
+ find('h1').textContent=slide.title
+ find('p').textContent=slide.p
+ photo(index)
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',i===index))
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const el of [find('h1'),find('main p'),find('img')])el.animate([{opacity:.25},{opacity:1}],{duration:210})
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+function step(dir){
+ show(index+dir)
+ const y=find('.pager').getBoundingClientRect().top
+ if(y<0)window.scrollBy(0,y-12)
+}
+find('#prev').onclick=()=>step(-1)
+find('#forward').onclick=()=>step(1)
+let direction=0,gesture=false
+main.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey)return
+ const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)
+ const d=horizontal?e.deltaX:e.deltaY
+ if(!d)return
+ const dir=Math.sign(d),now=performance.now()
+ if(!horizontal&&main.getBoundingClientRect().bottom<innerHeight*.5)return
+ const notch=e.deltaMode!==0||Math.abs(d)>=40&&Number.isInteger(d)
+ if(now-last>125||dir!==direction||notch){sum=0;gesture=false}
+ last=now;direction=dir
+ if(gesture){e.preventDefault();return}
+ if(!horizontal&&((index===data.length-1&&dir>0)||(index===0&&dir<0)))return
+ e.preventDefault()
+ if(notch){step(dir);return}
+ sum+=d
+ if(Math.abs(sum)>=12){step(dir);gesture=true;sum=0}
+},{passive:false})
+main.onpointerdown=e=>{if(e.button||e.target.closest('button,a'))return;start=e.clientX;main.setPointerCapture(e.pointerId)}
+main.onpointercancel=()=>start=null
+main.onpointerup=e=>{if(start!==null&&Math.abs(start-e.clientX)>22)show(index+Math.sign(start-e.clientX));start=null}
+document.onkeydown=e=>{if(scrollY>innerHeight*.5)return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+</script><style>
+#oyun{background:#1e1019;padding:5vh 5vw 7vh;min-height:100svh;display:grid;align-content:center}#oyun>div{width:min(100%,1120px,145vh);margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#oyun h2{font:normal clamp(32px,4vw,62px) Georgia;letter-spacing:-.045em;margin:10px 0;color:#ffedd3}#oyun button,.play{font:bold 15px Arial;color:#301021;background:#ffbf80;width:auto;height:auto;padding:13px 20px;border:0;border-radius:30px;cursor:pointer;text-decoration:none}#oyun button:hover,.play:hover{background:#ffdfb3}#oyun button:after{display:none}.play{display:inline-block;margin-top:10px;background:transparent;border:1px solid #ffa8a1;color:#ffa8a1}.play:hover{color:#301021}#stats{font:bold 16px Arial;color:#ffd8a8}#oyun p{max-width:none;font-size:16px;margin:12px 0;color:#efd7cf}.scene{position:relative;margin:15px 0;border-radius:20px;overflow:hidden}canvas{display:block;width:100%;touch-action:none;cursor:crosshair}#result{position:absolute;inset:0;background:#210d22b8;align-content:center;text-align:center}#result h3{font:normal clamp(24px,4vw,48px) Georgia;margin:0 0 18px}#oyun p.support{font:bold clamp(14px,1.15vw,18px)/1.55 Arial;letter-spacing:.035em;color:#ffdfba;background:#38202a;border-left:3px solid #ffbf80;padding:12px 18px;margin:8px 0 18px;text-wrap:balance}#oyun .rights{margin-top:24px;font-size:14px;line-height:1.9;color:#dcc5bf}#oyun .rights summary{cursor:pointer;width:fit-content}#oyun .rights a{font-size:14px}#oyun .credit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:#dcc5bf;font-size:13px}#oyun .credit strong{color:#ffdfba;font-size:16px}#oyun .credit a{font-size:13px;text-underline-offset:3px}#oyun .scene{border:1px solid #ebc69766;box-shadow:0 14px 34px #10041055}#oyun a{color:#ffbfaa;font-size:16px}@media(max-width:650px){#oyun{padding:30px 3vw;min-height:80svh}#oyun button{padding:11px 14px}.scene{border-radius:10px}}
+</style>
+<div id="oyun"><div><div class="bar"><div><small id="level"></small><h2>Badem Şekeri Atışı</h2></div><button id="reset">Bölümü yenile</button></div>
+<p class="support">ELAZIĞLI GÜZEL KADINLARIMIZIN EMEKLERİ İÇİN TEŞEKKÜR EDERİZ, OYNADIĞINIZ HER TURDA BİR KADINIMIZA MADDİ DESTEK SAĞLAYACAĞIZ</p><div class="bar"><strong id="stats" aria-live="polite"></strong><a href="#top">Hikâyelere dön</a></div>
+<div class="scene"><canvas width="1920" height="1000" tabindex="0" aria-label="Badem şekeri atışı. Oklarla açı ve gücü ayarla, boşlukla fırlat."></canvas><div id="result" hidden><h3 aria-live="polite"></h3><button id="advance"></button></div></div>
+<div class="credit"><strong id="place"></strong></div><p>Şekeri sola ve aşağı çekip bırak. 6. bölümden itibaren yıldızlar hareket eder. 11. bölümden itibaren her hedef için tek şekerin var. Klavyede yukarı ve aşağı oklarla açıyı, sağ ve sol oklarla gücü ayarla. Boşlukla at.</p>
+<details class="rights"><summary>Görsel lisansları</summary><p>Oyun için fotoğrafların kadrajı ve gölgelendirmesi değiştirildi.</p><ol><li><a href="https://commons.wikimedia.org/wiki/File:Elaz%C4%B1%C4%9F_Hazar_G%C3%B6l%C3%BC.jpg">Hazar Gölü</a> · Zeynep Kılınç · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Alabal%C4%B1k_%C3%A7iftli%C4%9Fi-F%C4%B1rat_nehri-Keban-Elaz%C4%B1%C4%9F_-_panoramio.jpg">Keban · Fırat kıyısı</a> · HALUK COMERTEL · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Palu_Kalesi.jpg">Palu Kalesi</a> · S.yapici · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Hazar_G%C3%B6l%C3%BC_mavi_sandal.jpg">Hazar Gölü · Mavi sandal</a> · Şenol zümrüt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kar%C5%9F%C4%B1bah%C3%A7eler,_23500_Palu-El%C3%A2z%C4%B1%C4%9F,_Turkey_-_panoramio_(2).jpg">Palu · Karşıbahçeler</a> · Fatih alataş · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Hazar_G%C3%B6l%C3%BC%27nde_k%C4%B1%C5%9F.jpg">Hazar Gölü · Kış</a> · Şenol zümrüt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:F%C4%B1rat_nehri-Keban_baraj%C4%B1_%C3%A7%C4%B1k%C4%B1%C5%9F%C4%B1-Elaz%C4%B1%C4%9F_-_panoramio.jpg">Keban Barajı çıkışı</a> · HALUK COMERTEL · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Hazar_G%C3%B6l%C3%BC_ve_iskelede_sandal.jpg">Hazar Gölü · İskele</a> · Şenol zümrüt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Eski_Palu_%C3%9Cberblick.jpg">Eski Palu</a> · Ingeborg Simon · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Harput_kalesi-Artuklu_saray%C4%B1_kal%C4%B1nt%C4%B1s%C4%B1-Elaz%C4%B1%C4%9F_-_panoramio.jpg">Artuklu Sarayı kalıntıları</a> · HALUK COMERTEL · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Hazar_G%C3%B6l%C3%BCnde_K%C4%B1%C5%9F_ve_G%C3%BCne%C5%9F.jpg">Hazar Gölü · Karlı dağlar</a> · Şenol zümrüt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lake_Hazar_and_Mount_Hazar_Baba.jpg">Hazarbaba Dağı</a> · Gakgos · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lake_Hazar_(Turkey)_-_April_2015.jpg">Hazar Gölü · Nisan</a> · mehmetdeveci · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Harput_Kalesi_-_panoramio.jpg">Harput Kalesi · Surlar</a> · Hüseyin Öcal · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Harput_Kalesi,_Elaz%C4%B1%C4%9F_-_panoramio.jpg">Harput Kalesi</a> · Hüseyin Öcal · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li></ol></details></div></div><script src="game.js"></script>
+</html>
+
+
+
+

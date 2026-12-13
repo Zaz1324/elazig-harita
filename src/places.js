@@ -258,7 +258,7 @@ export const PLACES = [
   "where": "Hazar Gölü ile Keban Baraj Gölü arası",
   "lon": 39.535,
   "lat": 38.568,
-  "backdrop": { "src": "assets/backdrops/kadin-tezgah.jpg", "width": 2048, "height": 1152 },
+  "embed": "assets/kadin/kadinlar.html",
   "lede": "Tezgâhta, çeyizde, kooperatifte: Elazığ'ın el sanatlarını ve yerel üretimini kuşaktan kuşağa taşıyan kadın emeği.",
   "paragraphs": [
    "Elazığ ve çevresinde halı, kilim ve cicim uzun süre evlerde, günlük kullanım ve çeyiz için dokundu. Osmanlı döneminde Palu'da evlerde yapılan en önemli işlerden biri halı ve kumaş dokumacılığıydı; hemen her köy evinde çulha adı verilen bir dokuma tezgâhı bulunurdu. Kovancılar'daki Beritan aşiretinin kadınları da kilim ve halılarını yaylak ve kışlak hayatına uygun biçimde dokudu.",
