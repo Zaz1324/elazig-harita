@@ -125,7 +125,10 @@ function buildPlace(place) {
   const status = el('p', { class: 'stage-status' }, 'Model yükleniyor');
   const stage = el('figure', { class: 'stage' }, canvas, status);
 
-  const page = el('article', { class: 'place-view', id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' },
+  const bd = place.backdrop;
+  const page = el('article', { class: `place-view${bd ? ' has-backdrop' : ''}`, id: `page-${place.id}`, 'aria-label': place.name, tabindex: '-1' },
+    bd ? el('img', { class: 'backdrop', src: bd.src, alt: '', decoding: 'async' }) : null,
+    bd ? el('p', { class: 'backdrop-note' }, bd.note) : null,
     topbar(place.where),
     el('header', { class: 'place-title' }, el('h2', {}, place.name), el('p', {}, place.lede)),
     stage, left, right, nextLinks());
@@ -150,10 +153,11 @@ function pageFor(place) {
 // ---------- transitions ----------
 function showPlace(place) {
   // the history page covers the map; model views sit on the live terrain
-  const paper = place.id === 'tarihce';
-  map?.pause(paper);
-  map?.orbit(!paper && !reduced);
-  map?.lowRes(!paper);
+  // the history page and pages with their own backdrop hide the map, so stop drawing it
+  const covered = place.id === 'tarihce' || !!place.backdrop;
+  map?.pause(covered);
+  map?.orbit(!covered && !reduced);
+  map?.lowRes(!covered);
 }
 
 let busy = Promise.resolve();
